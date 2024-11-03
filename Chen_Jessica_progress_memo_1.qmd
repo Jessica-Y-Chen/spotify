@@ -1,0 +1,77 @@
+---
+title: "Progress Memo 1"
+subtitle: |
+  | Final Project 
+  | Data Science 1 with R (STAT 301-1)
+author: "Jessica Chen"
+pagetitle: "PM1 Jessica Chen"
+date: now
+date-format: "YYYY-MM-DD<br>HH:mm (Z)"
+
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    toc-location: left
+    embed-resources: true
+    link-external-newwindow: true
+
+execute:
+  warning: false
+
+from: markdown+emoji
+reference-location: margin
+citation-location: margin
+---
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+[https://github.com/stat301-1-2024-fall/final-project-1-Jessica-Y-Chen](https://github.com/stat301-1-2024-fall/final-project-1-Jessica-Y-Chen)
+
+:::
+
+
+## Data source
+
+The data source is a dataset on Kaggle^[https://www.kaggle.com/datasets/abdulszz/spotify-most-streamed-songs] with Spotify's most streamed songs. This dataset was originally compiled through web scraping using Spotify's API. It has information on Spotify's most streamed songs, alongside relevant statistics like charts, bpm, key, and Spotify's own statistics (ie. danceability, valence, energy, etc.). I accessed this dataset on November 3rd, 2024. The dataset was originally uploaded on September 6th, 2024. I don't anticipate having to join datasets together. 
+
+## Why this data
+
+I picked this data because it is personally interesting to me. I love music, and I use Spotify every day. I'm curious about if there are any specific metrics that make certain songs more popular/viral than others. I'm also curious as to how Spotify quantifies its various metrics (ie. "danceability", "energy", etc.). A final question I'd want to explore is if there are any trends in streaming culture over time. Specific questions I'd have are: Is there a correlation between any statistics (ie. bpm, key, Spotify's own metrics) and streams? Is there any correlation between bpm/key/mode and Spotify's metric attributions? Is there a correlation with streams or streams gained over time and what year a song was released?
+
+## Data quality & complexity check
+
+```{r}
+#| label: data-readin
+#| echo: FALSE
+
+library(tidyverse)
+library(skimr)
+library(knitr)
+
+spotify_data <- read_csv("data/spotify_streamed_songs.csv")
+
+summary_stats <- skim(spotify_data) %>%
+  filter(n_missing > 0) %>%
+  select(skim_variable, n_missing, complete_rate) %>%
+  rename(
+    Variable = skim_variable,
+    `Missing Values` = n_missing,
+    `Complete Rate` = complete_rate
+  )
+
+# Display the table in HTML format
+kable(summary_stats, caption = "Missingness of Spotify Dataset")
+
+```
+This dataset has 25 variables and 953 observations. There are 6 character variables and 19 numeric variables. There are two variables with missingness, `in_shazam_charts` and `key`. This appears to be an issue with key, as it is around a 10% missingness rate. The data appears to be mostly tidy. The only issue seems to be with the `artist(s)_name` variable, which can have more than one observation if there is more than one artist on a song. 
+
+## Potential data issues
+
+It may take some extra time to explore the `key` variable and see if there are any patterns or reasons behind its missingness, or if missing values should just be excluded. It could also take some time to ensure all character variables are properly formatted and standardized, like with artist names. Because the `artist(s)_name` variable can have more than one artist, they may need to be separated to properly analyze how frequently specific artists appear. 
+
+## Misc
+
+Although I don't think this data is super complex, I believe that it offers a lot of interesting information that could lead to interesting data analysis. 
