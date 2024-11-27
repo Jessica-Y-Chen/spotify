@@ -3085,7 +3085,7 @@ Data Science 1 with R (STAT 301-1)</div><p></p>
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">2024-11-26<br>20:50 (-06:00)</p>
+      <p class="date">2024-11-26<br>21:44 (-06:00)</p>
     </div>
   </div>
   
@@ -3255,14 +3255,16 @@ Figure 7: Distribution of Speechiness
 <p>The descriptions Spotify has released for each metric is as follows:</p>
 <ul>
 <li><strong>Danceability:</strong> Danceability describes how suitable a track is for dancing based on a combination of musical elements.</li>
-<li><strong>Acousticness:</strong> A confidence measure from 0.0 to 1.0 of whether the track is acoustic.</li>
+<li><strong>Valence:</strong> A measure from 0.0 to 1.0 describing the musical positiveness conveyed by a track. Tracks with high valence sound more positive (e.g. happy, cheerful, euphoric), while tracks with low valence sound more negative (e.g. sad, depressed, angry).</li>
 <li><strong>Energy:</strong> Energy is a measure from 0.0 to 1.0 and represents a perceptual measure of intensity and activity. Typically, energetic tracks feel fast, loud, and noisy.</li>
+<li><strong>Acousticness:</strong> A confidence measure from 0.0 to 1.0 of whether the track is acoustic.</li>
 <li><strong>Instrumentalness:</strong> Predicts whether a track contains no vocals.</li>
 <li><strong>Liveness:</strong> Detects the presence of an audience in the recording.</li>
-<li><strong>Speechiness:</strong> Speechiness detects the presence of spoken words in a track.</li>
-<li><strong>Valence:</strong> A measure from 0.0 to 1.0 describing the musical positiveness conveyed by a track. Tracks with high valence sound more positive (e.g. happy, cheerful, euphoric), while tracks with low valence sound more negative (e.g. sad, depressed, angry).</li>
+<li><strong>Speechiness:</strong> Speechiness detects the presence of spoken words in a track. The more exclusively speech-like the recording (e.g. talk show, audio book, poetry), the closer to 1.0 the attribute value.</li>
 </ul>
-<p>Looking at <a href="#fig-dance" class="quarto-xref">Figure 1</a> and <a href="#fig-energy" class="quarto-xref">Figure 3</a>, they appear to have pretty similar distributions. This makes sense as one could expect that tracks that are more danceable would similarly be higher energy. It also appears that both distributions have a left-skew, insinuating that a lot of Spotify’s more popular songs are also more danceable and higher energy. This could be because</p>
+<p>Looking at <a href="#fig-dance" class="quarto-xref">Figure 1</a> and <a href="#fig-energy" class="quarto-xref">Figure 3</a>, they appear to have pretty similar distributions. This makes sense as one could expect that tracks that are more danceable would similarly be higher energy. It also appears that both distributions have a left-skew, insinuating that a lot of Spotify’s songs are also more danceable and higher energy. This could be because a lot of popular songs tend to be upbeat, as it boosts people’s moods. Thus, they’re more commonly played in commercial stores and radios, and more likely to blow up on social medias like Tik Tok.</p>
+<p>Looking at <a href="#fig-acoustic" class="quarto-xref">Figure 4</a>, <a href="#fig-instrum" class="quarto-xref">Figure 5</a>, <a href="#fig-liveness" class="quarto-xref">Figure 6</a>, and <a href="#fig-speechiness" class="quarto-xref">Figure 7</a>, the distributions of all four metrics are heavily right-skewed, meaning the vast majority of songs in the dataset are low in acousticness, instrumentalness, liveness, and speechiness. This makes sense, as acoustic music is only characteristic of some genres, like folk and jazz. Most songs also generally have vocals, and are recorded in a studio. Most songs also have melodies, which explains why the speechiness tends to be low.</p>
+<p>Looking at <a href="#fig-valence" class="quarto-xref">Figure 2</a>, valence appears to have a relatively symmetric distribution, indicating that there is a relatively balanced amount of happy and sad songs. This is likely due to the size of the dataset and the wide varieties of genres it has.</p>
 </section>
 </section>
 
