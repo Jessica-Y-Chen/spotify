@@ -3,7 +3,7 @@
 
 # load data & packages ----
 library(tidyverse)
-spotify_data <- read_csv("data/spotify_songs.csv")
+spotify_data <- read_csv("data/spotify_data.csv")
 
 # univariate analysis ----
 
@@ -131,3 +131,5 @@ ggsave(
   width = 5,
   height = 6
 )
+
+# bivariate analysis ----

@@ -35,13 +35,11 @@ citation-location: margin
 
 ## Introduction
 
-The data source is a dataset on Kaggle[^1] with 30,000 Spotify songs. This dataset was originally scraped from Spotify's API using the spotifyr[^2] package. It has information on 30,000 of Spotify's songs, alongside relevant statistics like charts, bpm, key, and Spotify's own statistics (ie. danceability, valence, energy, etc.). I accessed this dataset on November 26th, 2024. The dataset was originally uploaded on November 26th, 2023. 
+The data source is a dataset on Kaggle[^1] with 114,000 Spotify songs. This dataset was originally scraped from Spotify's web API. It has information on 114,000 of Spotify's songs, alongside relevant statistics like charts, bpm, key, and Spotify's own statistics (ie. danceability, valence, energy, etc.). I accessed this dataset on November 26th, 2024.
 
 I picked this data because it is personally interesting to me. I love music, and I use Spotify every day. I'm curious about if there are any specific metrics that make certain songs more popular/viral than others. I'm also curious as to how Spotify quantifies its various metrics (ie. "danceability", "energy", etc.). A final question I'd want to explore is if there are any trends in streaming culture over time. Specific questions I'd have are: Is there a correlation between any statistics (ie. bpm, key, Spotify's own metrics) and streams? Is there any correlation between bpm/key/mode and Spotify's metric attributions? Is there a correlation with streams or streams gained over time and what year a song was released?
 
-[^1]: [https://www.kaggle.com/datasets/joebeachcapital/30000-spotify-songs/data](https://www.kaggle.com/datasets/joebeachcapital/30000-spotify-songs/data)
-
-[^2]: [https://www.rcharlie.com/spotifyr/](https://www.rcharlie.com/spotifyr/)
+[^1]: [https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset)
 
 ## Data Overview & Quality
 ```{r}
@@ -52,7 +50,7 @@ library(tidyverse)
 library(skimr)
 library(knitr)
 
-spotify_data <- read_csv("data/spotify_songs.csv")
+spotify_data <- read_csv("data/spotify_data.csv")
 
 summary_stats <- skim(spotify_data) %>%
   filter(n_missing > 0) %>%
@@ -66,8 +64,9 @@ summary_stats <- skim(spotify_data) %>%
 # Display the table in HTML format
 kable(summary_stats, caption = "Missingness of Spotify Dataset")
 
+skimr::skim_without_charts(spotify_data)
 ```
-This dataset has 23 variables and 32,833 observations. There are 10 character variables and 13 numeric variables. There are three variables with missingness, `track_name`, `track_artist`, and `track_album_name`. However, there are only 5 missing values from each, meaning it shouldn't be a big issue. The data appears to be mostly tidy. It could take some time to ensure all character variables are properly formatted and standardized, like with artist names. However, I also noticed that the `track_artist` variable only lists one artist per song, even if multiple artists are featured in the `track_name`, which is something to be wary of.
+This dataset has 21 variables and 114,000 observations. There are 5 character variables, 15 numeric variables, and 1 logical variable. There are three variables with missingness, `artists`, `album_name`, and `track_name`. However, there is only 1 missing value from each, meaning it shouldn't be a big issue. The data appears to be mostly tidy. It could take some time to ensure all character variables are properly formatted and standardized, like with artist names. There also could be an issue with the  `artists` variable, which can have more than one artist listed if there is more than one artist on a song. Because the `artists` variable can have more than one artist, they may need to be separated to properly analyze how frequently specific artists appear.
 
 ## Explorations
 
@@ -102,7 +101,7 @@ The descriptions Spotify has released for each metric is as follows:
 * **Liveness:** Detects the presence of an audience in the recording.
 * **Speechiness:** Speechiness detects the presence of spoken words in a track. The more exclusively speech-like the recording (e.g. talk show, audio book, poetry), the closer to 1.0 the attribute value.
 
-Looking at @fig-dance and @fig-energy, they appear to have pretty similar distributions. This makes sense as one could expect that tracks that are more danceable would similarly be higher energy. It also appears that both distributions have a left-skew, insinuating that a lot of Spotify's songs are also more danceable and higher energy. This could be because a lot of popular songs tend to be upbeat, as it boosts people's moods. Thus, they're more commonly played in commercial stores and radios, and more likely to blow up on social medias like Tik Tok.
+Looking at @fig-dance and @fig-energy, they appear to have somewhat similar distributions. This makes sense as one could expect that tracks that are more danceable would similarly be higher energy. It also appears that both distributions have a left-skew, insinuating that a lot of Spotify's songs are also more danceable and higher energy. This could be because a lot of popular songs tend to be upbeat, as it boosts people's moods. Thus, they're more commonly played in commercial stores and radios, and more likely to blow up on social medias like Tik Tok.
 
 Looking at @fig-acoustic, @fig-instrum, @fig-liveness, and @fig-speechiness, the distributions of all four metrics are heavily right-skewed, meaning the vast majority of songs in the dataset are low in acousticness, instrumentalness, liveness, and speechiness. This makes sense, as acoustic music is only characteristic of some genres, like folk and jazz. Most songs also generally have vocals, and are recorded in a studio. Most songs also have melodies, which explains why the speechiness tends to be low.
 
