@@ -3061,6 +3061,7 @@ vertical-align: -.125em;
   <li><a href="#bivariate-analysis" id="toc-bivariate-analysis" class="nav-link" data-scroll-target="#bivariate-analysis">Bivariate analysis</a></li>
   </ul></li>
   </ul></li>
+  <li><a href="#progress-summary" id="toc-progress-summary" class="nav-link" data-scroll-target="#progress-summary">Progress Summary</a></li>
   </ul>
 </nav>
 </div>
@@ -3089,7 +3090,7 @@ Data Science 1 with R (STAT 301-1)</div><p></p>
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">2024-11-26<br>22:50 (-06:00)</p>
+      <p class="date">2024-11-26<br>22:59 (-06:00)</p>
     </div>
   </div>
   
@@ -3371,9 +3372,13 @@ Figure 14: Correlation between speechiness and popularity
 </div>
 </div>
 </div>
-<p>Upon looking at Figures 8-14, which have the various Spotify audio features plotted against <code>popularity</code>, there doesn’t appear to be a very strong linear correlation between any of them. In <a href="#fig-dance-pop" class="quarto-xref">Figure 8</a>, there seems to be a slight positive correlation between danceability and popularity, and in <a href="#fig-instrum-pop" class="quarto-xref">Figure 12</a> and <a href="#fig-speech-pop" class="quarto-xref">Figure 14</a>, there appears to be a slight negative correlation between instrumentalness and popularity and speechiness popularity. However, the number and spread of the data points makes it hard to argue that any one Spotify audio feature as a strong indicator of popularity.</p>
+<p>Continuing on, I wanted to see if any of these audio features had a correlation with popularity. Upon looking at Figures 8-14, which have the various Spotify audio features plotted against <code>popularity</code>, there doesn’t appear to be a very strong linear correlation between any of them. In <a href="#fig-dance-pop" class="quarto-xref">Figure 8</a>, there seems to be a slight positive correlation between danceability and popularity, and in <a href="#fig-instrum-pop" class="quarto-xref">Figure 12</a> and <a href="#fig-speech-pop" class="quarto-xref">Figure 14</a>, there appears to be a slight negative correlation between instrumentalness and popularity and speechiness popularity. However, the number and spread of the data points makes it hard to argue that any one Spotify audio feature as a strong indicator of popularity.</p>
 </section>
 </section>
+</section>
+<section id="progress-summary" class="level2">
+<h2 class="anchored" data-anchor-id="progress-summary">Progress Summary</h2>
+<p>Thus far, I have primarily looked at Spotify’s various audio feature variables. This includes, examining their distributions, as well as their correlations with the <code>popularity</code> variable. I also ended up changing my dataset to a different Spotify dataset, as I realized my previous one was only the top songs on Spotify from 2023, and I wished to see a more complete picture of songs from other years as well. Moving forward, I’d like to see how some of the other variables, like <code>key</code>, <code>loudness</code>, <code>tempo</code>, and whatnot are distributed, and if they have any correlation with popularity or any of the Spotify audio feature variables. It would also be interesting to see which artists are the most popular, or to filter the dataset to only the most or least popular songs to see if they share any commonalities.</p>
 </section>
 
 
