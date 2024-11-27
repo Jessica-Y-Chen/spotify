@@ -63,8 +63,6 @@ summary_stats <- skim(spotify_data) %>%
 
 # Display the table in HTML format
 kable(summary_stats, caption = "Missingness of Spotify Dataset")
-
-skimr::skim_without_charts(spotify_data)
 ```
 This dataset has 21 variables and 114,000 observations. There are 5 character variables, 15 numeric variables, and 1 logical variable. There are three variables with missingness, `artists`, `album_name`, and `track_name`. However, there is only 1 missing value from each, meaning it shouldn't be a big issue. The data appears to be mostly tidy. It could take some time to ensure all character variables are properly formatted and standardized, like with artist names. There also could be an issue with the  `artists` variable, which can have more than one artist listed if there is more than one artist on a song. Because the `artists` variable can have more than one artist, they may need to be separated to properly analyze how frequently specific artists appear.
 
@@ -106,3 +104,23 @@ Looking at @fig-dance and @fig-energy, they appear to have somewhat similar dist
 Looking at @fig-acoustic, @fig-instrum, @fig-liveness, and @fig-speechiness, the distributions of all four metrics are heavily right-skewed, meaning the vast majority of songs in the dataset are low in acousticness, instrumentalness, liveness, and speechiness. This makes sense, as acoustic music is only characteristic of some genres, like folk and jazz. Most songs also generally have vocals, and are recorded in a studio. Most songs also have melodies, which explains why the speechiness tends to be low.
 
 Looking at @fig-valence, valence appears to have a relatively symmetric distribution, indicating that there is a relatively balanced amount of happy and sad songs. This is likely due to the size of the dataset and the wide varieties of genres it has. 
+
+::: {layout-ncol=2}
+
+![Correlation between danceability and popularity](plots/dance_popul.png){#fig-dance-pop}
+
+![Correlation between valence and popularity](plots/val_popul.png){#fig-val-pop}
+
+![Correlation between energy and popularity](plots/energy_popul.png){#fig-energy-pop}
+
+![Correlation between acousticness and popularity](plots/acoustic_popul.png){#fig-acoustic-pop}
+
+![Correlation between instrumentalness and popularity](plots/instrum_popul.png){#fig-instrum-pop}
+
+![Correlation between liveness and popularity](plots/live_popul.png){#fig-liveness-pop}
+
+![Correlation between speechiness and popularity](plots/speech_popul.png){#fig-speech-pop}
+
+:::
+
+

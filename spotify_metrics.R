@@ -133,3 +133,101 @@ ggsave(
 )
 
 # bivariate analysis ----
+
+# danceability & popularity
+dance_popul <- ggplot(spotify_data, aes(x = danceability, y = popularity)) +
+  geom_point(alpha = 0.3, size = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_minimal() +
+  labs(x = "Danceability", y = "Popularity", title = "Correlation between danceability and popularity") 
+
+ggsave(
+  filename = "plots/dance_popul.png", 
+  plot = dance_popul,
+  width = 5,
+  height = 5
+)
+
+# valence & popularity
+val_popul <- ggplot(spotify_data, aes(x = valence, y = popularity)) +
+  geom_point(alpha = 0.3, size = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_minimal() +
+  labs(x = "Valence", y = "Popularity", title = "Correlation between valence and popularity") 
+
+ggsave(
+  filename = "plots/val_popul.png", 
+  plot = val_popul,
+  width = 5,
+  height = 5
+)
+
+# energy & popularity
+energy_popul <- ggplot(spotify_data, aes(x = energy, y = popularity)) +
+  geom_point(alpha = 0.3, size = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_minimal() +
+  labs(x = "Energy", y = "Popularity", title = "Correlation between energy and popularity") 
+
+ggsave(
+  filename = "plots/energy_popul.png", 
+  plot = energy_popul,
+  width = 5,
+  height = 5
+)
+
+# acousticness & popularity
+acoustic_popul <- ggplot(spotify_data, aes(x = acousticness, y = popularity)) +
+  geom_point(alpha = 0.3, size = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_minimal() +
+  labs(x = "Acousticness", y = "Popularity", title = "Correlation between acousticness and popularity") 
+
+ggsave(
+  filename = "plots/acoustic_popul.png", 
+  plot = acoustic_popul,
+  width = 5,
+  height = 5
+)
+
+# instrumentalness & popularity
+instrum_popul <- ggplot(spotify_data, aes(x = instrumentalness, y = popularity)) +
+  geom_point(alpha = 0.3, size = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_minimal() +
+  labs(x = "Instrumentalness", y = "Popularity", title = "Correlation between instrumentalness and\npopularity") 
+
+ggsave(
+  filename = "plots/instrum_popul.png", 
+  plot = instrum_popul,
+  width = 5,
+  height = 5
+)
+
+# liveness & popularity
+live_popul <- ggplot(spotify_data, aes(x = liveness, y = popularity)) +
+  geom_point(alpha = 0.3, size = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_minimal() +
+  labs(x = "Liveness", y = "Popularity", title = "Correlation between liveness and popularity") 
+
+ggsave(
+  filename = "plots/live_popul.png", 
+  plot = live_popul,
+  width = 5,
+  height = 5
+)
+
+# speechiness & popularity
+speech_popul <- ggplot(spotify_data, aes(x = speechiness, y = popularity)) +
+  geom_point(alpha = 0.3, size = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_minimal() +
+  labs(x = "Speechiness", y = "Popularity", title = "Correlation between speechiness and popularity") 
+
+ggsave(
+  filename = "plots/speech_popul.png", 
+  plot = speech_popul,
+  width = 5,
+  height = 5
+)
