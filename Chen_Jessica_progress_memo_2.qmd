@@ -70,6 +70,7 @@ This dataset has 21 variables and 114,000 observations. There are 5 character va
 
 ### Spotify's own "audio features"
 
+#### Univariate Analysis
 ::: {layout-ncol=2}
 ![Distribution of Danceability](plots/danceability_plot.png){#fig-dance}
 
@@ -105,6 +106,8 @@ Looking at @fig-acoustic, @fig-instrum, @fig-liveness, and @fig-speechiness, the
 
 Looking at @fig-valence, valence appears to have a relatively symmetric distribution, indicating that there is a relatively balanced amount of happy and sad songs. This is likely due to the size of the dataset and the wide varieties of genres it has. 
 
+
+#### Bivariate analysis
 ::: {layout-ncol=2}
 
 ![Correlation between danceability and popularity](plots/dance_popul.png){#fig-dance-pop}
@@ -123,4 +126,4 @@ Looking at @fig-valence, valence appears to have a relatively symmetric distribu
 
 :::
 
-
+Upon looking at Figures 8-14, which have the various Spotify audio features plotted against `popularity`, there doesn't appear to be a very strong linear correlation between any of them. In @fig-dance-pop, there seems to be a slight positive correlation between danceability and popularity, and in @fig-instrum-pop and @fig-speech-pop, there appears to be a slight negative correlation between instrumentalness and popularity and speechiness popularity. However, the number and spread of the data points makes it hard to argue that any one Spotify audio feature as a strong indicator of popularity.

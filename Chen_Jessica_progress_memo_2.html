@@ -3055,7 +3055,11 @@ vertical-align: -.125em;
   <li><a href="#data-overview-quality" id="toc-data-overview-quality" class="nav-link" data-scroll-target="#data-overview-quality">Data Overview &amp; Quality</a></li>
   <li><a href="#explorations" id="toc-explorations" class="nav-link" data-scroll-target="#explorations">Explorations</a>
   <ul>
-  <li><a href="#spotifys-own-audio-features" id="toc-spotifys-own-audio-features" class="nav-link" data-scroll-target="#spotifys-own-audio-features">Spotify’s own “audio features”</a></li>
+  <li><a href="#spotifys-own-audio-features" id="toc-spotifys-own-audio-features" class="nav-link" data-scroll-target="#spotifys-own-audio-features">Spotify’s own “audio features”</a>
+  <ul class="collapse">
+  <li><a href="#univariate-analysis" id="toc-univariate-analysis" class="nav-link" data-scroll-target="#univariate-analysis">Univariate Analysis</a></li>
+  <li><a href="#bivariate-analysis" id="toc-bivariate-analysis" class="nav-link" data-scroll-target="#bivariate-analysis">Bivariate analysis</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 </nav>
@@ -3085,7 +3089,7 @@ Data Science 1 with R (STAT 301-1)</div><p></p>
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">2024-11-26<br>22:45 (-06:00)</p>
+      <p class="date">2024-11-26<br>22:50 (-06:00)</p>
     </div>
   </div>
   
@@ -3154,6 +3158,8 @@ Github Repo Link
 <h2 class="anchored" data-anchor-id="explorations">Explorations</h2>
 <section id="spotifys-own-audio-features" class="level3">
 <h3 class="anchored" data-anchor-id="spotifys-own-audio-features">Spotify’s own “audio features”</h3>
+<section id="univariate-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="univariate-analysis">Univariate Analysis</h4>
 <div>
 
 </div>
@@ -3265,6 +3271,9 @@ Figure 7: Distribution of Speechiness
 <p>Looking at <a href="#fig-dance" class="quarto-xref">Figure 1</a> and <a href="#fig-energy" class="quarto-xref">Figure 3</a>, they appear to have somewhat similar distributions. This makes sense as one could expect that tracks that are more danceable would similarly be higher energy. It also appears that both distributions have a left-skew, insinuating that a lot of Spotify’s songs are also more danceable and higher energy. This could be because a lot of popular songs tend to be upbeat, as it boosts people’s moods. Thus, they’re more commonly played in commercial stores and radios, and more likely to blow up on social medias like Tik Tok.</p>
 <p>Looking at <a href="#fig-acoustic" class="quarto-xref">Figure 4</a>, <a href="#fig-instrum" class="quarto-xref">Figure 5</a>, <a href="#fig-liveness" class="quarto-xref">Figure 6</a>, and <a href="#fig-speechiness" class="quarto-xref">Figure 7</a>, the distributions of all four metrics are heavily right-skewed, meaning the vast majority of songs in the dataset are low in acousticness, instrumentalness, liveness, and speechiness. This makes sense, as acoustic music is only characteristic of some genres, like folk and jazz. Most songs also generally have vocals, and are recorded in a studio. Most songs also have melodies, which explains why the speechiness tends to be low.</p>
 <p>Looking at <a href="#fig-valence" class="quarto-xref">Figure 2</a>, valence appears to have a relatively symmetric distribution, indicating that there is a relatively balanced amount of happy and sad songs. This is likely due to the size of the dataset and the wide varieties of genres it has.</p>
+</section>
+<section id="bivariate-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="bivariate-analysis">Bivariate analysis</h4>
 <div>
 
 </div>
@@ -3362,6 +3371,8 @@ Figure 14: Correlation between speechiness and popularity
 </div>
 </div>
 </div>
+<p>Upon looking at Figures 8-14, which have the various Spotify audio features plotted against <code>popularity</code>, there doesn’t appear to be a very strong linear correlation between any of them. In <a href="#fig-dance-pop" class="quarto-xref">Figure 8</a>, there seems to be a slight positive correlation between danceability and popularity, and in <a href="#fig-instrum-pop" class="quarto-xref">Figure 12</a> and <a href="#fig-speech-pop" class="quarto-xref">Figure 14</a>, there appears to be a slight negative correlation between instrumentalness and popularity and speechiness popularity. However, the number and spread of the data points makes it hard to argue that any one Spotify audio feature as a strong indicator of popularity.</p>
+</section>
 </section>
 </section>
 
