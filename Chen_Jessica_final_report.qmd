@@ -1,0 +1,133 @@
+---
+title: "Spotify Song Data Exploration"
+subtitle: |
+  | Final Project 
+  | Data Science 1 with R (STAT 301-1)
+author: "Jessica Chen"
+pagetitle: "PM2 Jessica Chen"
+date: now
+date-format: "YYYY-MM-DD<br>HH:mm (Z)"
+
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    toc-location: left
+    embed-resources: true
+    link-external-newwindow: true
+
+execute:
+  warning: false
+
+from: markdown+emoji
+reference-location: margin
+citation-location: margin
+---
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+[https://github.com/stat301-1-2024-fall/final-project-1-Jessica-Y-Chen](https://github.com/stat301-1-2024-fall/final-project-1-Jessica-Y-Chen)
+
+:::
+
+
+## Introduction
+
+The data source is a dataset on Kaggle[^1] with 114,000 Spotify songs. This dataset was originally scraped from Spotify's web API. It has information on 114,000 of Spotify's songs, alongside relevant statistics like charts, bpm, key, and Spotify's various own "audio feature" statistics (ie. danceability, valence, energy, etc.). I accessed this dataset on November 26th, 2024.
+
+I picked this data because it is personally interesting to me. I love music, and I use Spotify every day. I'm curious about if there are any specific metrics that make certain songs more popular than others. I'm also curious as to how Spotify quantifies its various metrics (ie. "danceability", "energy", etc.). Specific questions I'd have are: Is there a correlation between any statistics (ie. bpm, key, Spotify's own metrics) and streams? Is there any correlation between bpm/key/mode and Spotify's metric attributions? Is there a correlation with streams or streams gained over time and what year a song was released?
+
+[^1]: [https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset)
+
+## Data Overview & Quality
+```{r}
+#| label: data-readin
+#| echo: FALSE
+
+library(tidyverse)
+library(skimr)
+library(knitr)
+
+spotify_data <- read_csv("data/spotify_data.csv")
+
+summary_stats <- skim(spotify_data) %>%
+  filter(n_missing > 0) %>%
+  select(skim_variable, n_missing, complete_rate) %>%
+  rename(
+    Variable = skim_variable,
+    `Missing Values` = n_missing,
+    `Complete Rate` = complete_rate
+  )
+
+# Display the table in HTML format
+kable(summary_stats, caption = "Missingness of Spotify Dataset")
+```
+This dataset has 21 variables and 114,000 observations. There are 5 character variables, 15 numeric variables, and 1 logical variable. There are three variables with missingness, `artists`, `album_name`, and `track_name`. However, there is only 1 missing value from each, meaning it shouldn't be a big issue. The data appears to be mostly tidy. It could take some time to ensure all character variables are properly formatted and standardized, like with artist names. There also could be an issue with the  `artists` variable, which can have more than one artist listed if there is more than one artist on a song. Because the `artists` variable can have more than one artist, they may need to be separated to properly analyze how frequently specific artists appear.
+
+## Explorations
+
+### Spotify's own "audio features"
+
+#### Univariate Analysis
+::: {layout-ncol=2}
+![Distribution of Danceability](plots/danceability_plot.png){#fig-dance}
+
+![Distribution of Valence](plots/valence_plot.png){#fig-valence}
+
+![Distribution of Energy](plots/energy_plot.png){#fig-energy}
+
+![Distribution of Acousticness](plots/acousticness_plot.png){#fig-acoustic}
+
+![Distribution of Instrumentalness](plots/instrum_plot.png){#fig-instrum}
+
+![Distribution of Liveness](plots/liveness_plot.png){#fig-liveness}
+
+![Distribution of Speechiness](plots/speechiness_plot.png){#fig-speechiness}
+
+:::
+
+To begin, I wanted to take an initial look at the distribution of Spotify's own "audio feature" metrics. 
+
+The descriptions Spotify has released for each metric is as follows:
+
+* **Danceability:** Danceability describes how suitable a track is for dancing based on a combination of musical elements.
+* **Valence:** A measure from 0.0 to 1.0 describing the musical positiveness conveyed by a track. Tracks with high valence sound more positive (e.g. happy, cheerful, euphoric), while tracks with low valence sound more negative (e.g. sad, depressed, angry).
+* **Energy:** Energy is a measure from 0.0 to 1.0 and represents a perceptual measure of intensity and activity. Typically, energetic tracks feel fast, loud, and noisy.
+* **Acousticness:** A confidence measure from 0.0 to 1.0 of whether the track is acoustic.
+* **Instrumentalness:** Predicts whether a track contains no vocals.
+* **Liveness:** Detects the presence of an audience in the recording.
+* **Speechiness:** Speechiness detects the presence of spoken words in a track. The more exclusively speech-like the recording (e.g. talk show, audio book, poetry), the closer to 1.0 the attribute value.
+
+Looking at @fig-dance and @fig-energy, they appear to have somewhat similar distributions. This makes sense as one could expect that tracks that are more danceable would similarly be higher energy. It also appears that both distributions have a left-skew, insinuating that a lot of Spotify's songs are also more danceable and higher energy. This could be because a lot of popular songs tend to be upbeat, as it boosts people's moods. Thus, they're more commonly played in commercial stores and radios, and more likely to blow up on social medias like Tik Tok.
+
+Looking at @fig-acoustic, @fig-instrum, @fig-liveness, and @fig-speechiness, the distributions of all four metrics are heavily right-skewed, meaning the vast majority of songs in the dataset are low in acousticness, instrumentalness, liveness, and speechiness. This makes sense, as acoustic music is only characteristic of some genres, like folk and jazz. Most songs also generally have vocals, and are recorded in a studio. Most songs also have melodies, which explains why the speechiness tends to be low.
+
+Looking at @fig-valence, valence appears to have a relatively symmetric distribution, indicating that there is a relatively balanced amount of happy and sad songs. This is likely due to the size of the dataset and the wide varieties of genres it has. 
+
+
+#### Bivariate analysis
+::: {layout-ncol=2}
+
+![Correlation between danceability and popularity](plots/dance_popul.png){#fig-dance-pop}
+
+![Correlation between valence and popularity](plots/val_popul.png){#fig-val-pop}
+
+![Correlation between energy and popularity](plots/energy_popul.png){#fig-energy-pop}
+
+![Correlation between acousticness and popularity](plots/acoustic_popul.png){#fig-acoustic-pop}
+
+![Correlation between instrumentalness and popularity](plots/instrum_popul.png){#fig-instrum-pop}
+
+![Correlation between liveness and popularity](plots/live_popul.png){#fig-liveness-pop}
+
+![Correlation between speechiness and popularity](plots/speech_popul.png){#fig-speech-pop}
+
+:::
+
+Continuing on, I wanted to see if any of these audio features had a correlation with popularity. Upon looking at Figures 8-14, which have the various Spotify audio features plotted against `popularity`, there doesn't appear to be a very strong linear correlation between any of them. In @fig-dance-pop, there seems to be a slight positive correlation between danceability and popularity, and in @fig-instrum-pop and @fig-speech-pop, there appears to be a slight negative correlation between instrumentalness and popularity and speechiness popularity. However, the number and spread of the data points makes it hard to argue that any one Spotify audio feature as a strong indicator of popularity.
+
+## Progress Summary
+Thus far, I have primarily looked at Spotify's various audio feature variables. This includes examining their distributions, as well as their correlations with the `popularity` variable. I also ended up changing my dataset to a different Spotify dataset, as I realized my previous one was only the top songs on Spotify from 2023, and I wished to see a more complete picture of songs from other years as well. Thus, I pivoted to a dataset with significantly more observations.  
+Moving forward, I'd like to see how some of the other variables, like `key`, `loudness`, `tempo`, and whatnot are distributed, and if they have any correlation with popularity or any of the Spotify audio feature variables. It would also be interesting to see which artists are the most popular, or to filter the dataset to only the most or least popular songs to see if they share any commonalities.

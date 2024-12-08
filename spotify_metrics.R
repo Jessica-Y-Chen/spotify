@@ -231,3 +231,40 @@ ggsave(
   width = 5,
   height = 5
 )
+
+# spotify metric correlation heatmap
+spotify_metrics <- spotify_data %>% 
+  select(danceability, valence, energy, acousticness, instrumentalness, liveness, speechiness)
+
+correlation <- cor(spotify_metrics, use = "complete.obs") 
+correlation <- as.data.frame(as.table(correlation))
+
+spotify_heatmap <- ggplot(correlation, aes(x = Var1, y = Var2, fill = Freq)) + 
+  geom_tile() +
+  geom_text(aes(label = round(Freq, 2)), color = "black", size = 3) +
+  scale_fill_gradient2(low = "blue", high = "red", mid = "white", 
+                       midpoint = 0, limit = c(-1, 1), space = "Lab", 
+                       name = "Correlation") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1)) +
+  labs(title = "Spotify Metric Correlation Heatmap", x = "", y = "")
+
+ggsave(
+  filename = "plots/spotify_heatmap.png", 
+  plot = spotify_heatmap,
+)
+
+
+numeric_data <- spotify_data %>% select(where(is.numeric), -`...1`, -time_signature, -mode, -key)
+correlation2 <- cor(numeric_data, use = "complete.obs") 
+correlation2 <- as.data.frame(as.table(correlation2))
+
+ggplot(correlation2, aes(x = Var1, y = Var2, fill = Freq)) + 
+  geom_tile() +
+  geom_text(aes(label = round(Freq, 2)), color = "black", size = 3) +
+  scale_fill_gradient2(low = "blue", high = "red", mid = "white", 
+                       midpoint = 0, limit = c(-1, 1), space = "Lab", 
+                       name = "Correlation") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1)) +
+  labs(title = "Numeric Metric Correlation Heatmap", x = "", y = "")
