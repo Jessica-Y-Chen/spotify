@@ -5,6 +5,9 @@
 library(tidyverse)
 spotify_data <- read_csv("data/spotify_data.csv")
 
+# data overview ----
+skimr::skim_without_charts(spotify_data)
+
 # univariate analysis ----
 
 # danceability
@@ -270,3 +273,4 @@ ggplot(correlation2, aes(x = Var1, y = Var2, fill = Freq)) +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1)) +
   labs(title = "Numeric Metric Correlation Heatmap", x = "", y = "")
+
