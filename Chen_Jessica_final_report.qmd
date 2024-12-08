@@ -128,6 +128,14 @@ Looking at @fig-valence, valence appears to have a relatively symmetric distribu
 
 Continuing on, I wanted to see if any of these audio features had a correlation with popularity. Upon looking at Figures 8-14, which have the various Spotify audio features plotted against `popularity`, there doesn't appear to be a very strong linear correlation between any of them. In @fig-dance-pop, there seems to be a slight positive correlation between danceability and popularity, and in @fig-instrum-pop and @fig-speech-pop, there appears to be a slight negative correlation between instrumentalness and popularity and speechiness popularity. However, the number and spread of the data points makes it hard to argue that any one Spotify audio feature as a strong indicator of popularity.
 
+#### Multivariate Analysis
+
+![Spotify Audio Feature Heatmap](plots/spotify_heatmap.png){#fig-spot-map}
+
+Plotting all the Spotify audio features against one another in a correlation heatmap, we observe some interesting patterns. There is a moderate positive correlation between valence and danceability, which makes sense as more positive and happy songs are likely more danceable. There is also a weak correlation between energy and valence, and speechiness and liveness. The weak correlation between speechiness and liveness also makes sense, as singers may speak and interact with the crowd in live performances. I expected a stronger correlation between energy and valence, as I imagined happier songs would be higher energy and faster paced.
+
+We also observe a strong negative correlation between acousticness and energy. This could be because acoustic songs are generally not very fast or noisy, so the more acoustic a song is, the lower energy Spotify determines it to be. We also observe weak negative correlations between instrumentalness and valence, danceability, and energy. This could mean that instrumental songs are generally not as noisy or fast, also making them feel less happy.
+
 ## Progress Summary
 Thus far, I have primarily looked at Spotify's various audio feature variables. This includes examining their distributions, as well as their correlations with the `popularity` variable. I also ended up changing my dataset to a different Spotify dataset, as I realized my previous one was only the top songs on Spotify from 2023, and I wished to see a more complete picture of songs from other years as well. Thus, I pivoted to a dataset with significantly more observations.  
 Moving forward, I'd like to see how some of the other variables, like `key`, `loudness`, `tempo`, and whatnot are distributed, and if they have any correlation with popularity or any of the Spotify audio feature variables. It would also be interesting to see which artists are the most popular, or to filter the dataset to only the most or least popular songs to see if they share any commonalities.

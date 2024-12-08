@@ -247,11 +247,13 @@ spotify_heatmap <- ggplot(correlation, aes(x = Var1, y = Var2, fill = Freq)) +
                        name = "Correlation") +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1)) +
-  labs(title = "Spotify Metric Correlation Heatmap", x = "", y = "")
+  labs(title = "Spotify Audio Feature Correlation Heatmap", x = "", y = "")
 
 ggsave(
   filename = "plots/spotify_heatmap.png", 
   plot = spotify_heatmap,
+  width = 6,
+  height = 5
 )
 
 
