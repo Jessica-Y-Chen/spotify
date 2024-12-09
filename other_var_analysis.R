@@ -125,7 +125,7 @@ numeric_data <- spotify_data %>% select(where(is.numeric), -`...1`, -time_signat
 correlation2 <- cor(numeric_data, use = "complete.obs") 
 correlation2 <- as.data.frame(as.table(correlation2))
 
-ggplot(correlation2, aes(x = Var1, y = Var2, fill = Freq)) + 
+num_heatmap <- ggplot(correlation2, aes(x = Var1, y = Var2, fill = Freq)) + 
   geom_tile() +
   geom_text(aes(label = round(Freq, 2)), color = "black", size = 3) +
   scale_fill_gradient2(low = "blue", high = "red", mid = "white", 
@@ -134,3 +134,11 @@ ggplot(correlation2, aes(x = Var1, y = Var2, fill = Freq)) +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1)) +
   labs(title = "Numeric Metric Correlation Heatmap", x = "", y = "")
+
+ggsave(
+  filename = "plots/num_heatmap.png", 
+  plot = num_heatmap,
+  width = 7,
+  height = 6
+)
+

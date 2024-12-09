@@ -165,6 +165,11 @@ According to @fig-loud, the distribution of song loudness is unimodal and left-s
 
 Finally, observing @fig-genre, we can see the loose distribution of genres in this dataset. These are based off of broad genre categories that I created to group together the 114 different genres in the original dataset. Each of the original 114 different genres had 1000 songs in the dataset, so the distribution in @fig-genre is partially based on how I grouped them. Thus, there could be some inconsistencies or gray areas based on my personal judgement of music genre categories. However, looking at @fig-genre, we can loosely see that there are the most songs in the genres World Music, Rock/Metal, and Electronic/Dance, and there are the least in Country/Folk and Theatrical/Film.
 
+#### Multivariate Analysis
+
+![Numeric Metric Correlation Heatmap](plots/num_heatmap.png){#fig-num-heat}
+
+Expanding our heatmap from @fig-spot-map to include all the numeric variables, we get @fig-num-heat. 
 
 ## Progress Summary
 Thus far, I have primarily looked at Spotify's various audio feature variables. This includes examining their distributions, as well as their correlations with the `popularity` variable. I also ended up changing my dataset to a different Spotify dataset, as I realized my previous one was only the top songs on Spotify from 2023, and I wished to see a more complete picture of songs from other years as well. Thus, I pivoted to a dataset with significantly more observations.  
