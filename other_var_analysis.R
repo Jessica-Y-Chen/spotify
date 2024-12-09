@@ -95,7 +95,7 @@ ggsave(
 # tempo
 tempo_plot <- ggplot(spotify_data, aes(x = tempo)) +
   geom_histogram(color = "black", fill = "lightpink") +
-  labs(x = "Tempo", y = "Count", title = "Distribution of Tempo") +
+  labs(x = "Tempo (BPM)", y = "Count", title = "Distribution of Tempo") +
   theme_minimal()
 
 ggsave(

@@ -138,6 +138,34 @@ Plotting all the Spotify audio features against one another in a correlation hea
 
 We also observe a strong negative correlation between acousticness and energy. This could be because acoustic songs are generally not very fast or noisy, so the more acoustic a song is, the lower energy Spotify determines it to be. We also observe weak negative correlations between instrumentalness and valence, danceability, and energy. This could mean that instrumental songs are generally not as noisy or fast, also making them feel less happy.
 
+### Other Variables
+::: {layout-ncol=2}
+![Distribution of Popularity](plots/pop_plot.png){#fig-pop}
+
+![Distribution of Song Length](plots/dur_plot.png){#fig-dur}
+
+![Distribution of Explicitness](plots/exp_plot.png){#fig-exp}
+
+![Distribution of Key](plots/key_plot.png){#fig-key}
+
+![Distribution of Loudness](plots/loud_plot.png){#fig-loud}
+
+![Distribution of Modality](plots/mode_plot.png){#fig-mode}
+
+![Distribution of Tempo](plots/tempo_plot.png){#fig-tempo}
+
+![Distribution of Genres](plots/genre_plot.png){#fig-genre}
+:::
+
+#### Univariate Analysis
+Taking a look at some of the other variables, we can get a broad idea of how they're distributed. According to @fig-pop, popularity follows a loose bell curve, with the exception of a large amount of songs with 0 popularity. Song length has a unimodal distribution according to @fig-dur, with its peak around 200,000 ms (approx. 3.33 minutes) long. It is important to note that this plot is filtered for a `duration_ms` of less than 750,000, as there were outliers that made the majority of the histogram unreadible otherwise.
+
+As seen in @fig-exp and @fig-mode, most songs are not explicit and more songs are in major, not minor. Distribution of key signature in @fig-key is somewhat even, with the exception of D#/Eb which is much lower than the others. There are also more songs in the G and C keys than the rest. 
+According to @fig-loud, the distribution of song loudness is unimodal and left-skewed, with its peak around -5 decibels. This histogram's data is also filtered for `loudness` greater or equal than -40 decibels, as otherwise outliers made the data illegible. In @fig-tempo, the distribution is also somewhat unimodal. There is a very high peak around 125 BPM. 
+
+Finally, observing @fig-genre, we can see the loose distribution of genres in this dataset. These are based off of broad genre categories that I created to group together the 114 different genres in the original dataset. Each of the original 114 different genres had 1000 songs in the dataset, so the distribution in @fig-genre is partially based on how I grouped them. Thus, there could be some inconsistencies or gray areas based on my personal judgement of music genre categories. However, looking at @fig-genre, we can loosely see that there are the most songs in the genres World Music, Rock/Metal, and Electronic/Dance, and there are the least in Country/Folk and Theatrical/Film.
+
+
 ## Progress Summary
 Thus far, I have primarily looked at Spotify's various audio feature variables. This includes examining their distributions, as well as their correlations with the `popularity` variable. I also ended up changing my dataset to a different Spotify dataset, as I realized my previous one was only the top songs on Spotify from 2023, and I wished to see a more complete picture of songs from other years as well. Thus, I pivoted to a dataset with significantly more observations.  
 Moving forward, I'd like to see how some of the other variables, like `key`, `loudness`, `tempo`, and whatnot are distributed, and if they have any correlation with popularity or any of the Spotify audio feature variables. It would also be interesting to see which artists are the most popular, or to filter the dataset to only the most or least popular songs to see if they share any commonalities.
