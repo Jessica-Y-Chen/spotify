@@ -13,14 +13,16 @@ spotify_data %>%
 # make some variables categorical
 spotify_data <- spotify_data %>%
   mutate(
-    key = factor(key, levels = c(-1:11), labels = c("N/A", "C", "C♯/D♭", "D", "D♯/E♭", "E", "F", "F♯/G♭", "G", "G♯/A♭", "A", "A♯/B♭", "B")),
+    key = factor(key, levels = c(-1:11), labels = c("N/A", "C", "C#/Db", "D", "D#/Eb", "E", "F", "F#/Gb", "G", "G#/Ab", "A", "A#/Bb", "B")),
     mode = factor(mode, levels = c(0, 1), labels = c("Minor", "Major")),
     time_signature = factor(time_signature),
     track_genre = factor(track_genre)
          )
 
-spotify_data %>%
-  filter(time_signature == 1)
+# lengthen dataset so each featured artist appears on a separate line
+
+spotify_longer <- spotify_data %>%
+  separate_rows(artists, sep = ";")
 
 # reduce genres into broader categories
 unique(spotify_data$track_genre)
