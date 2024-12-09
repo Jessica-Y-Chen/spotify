@@ -18,3 +18,6 @@ spotify_data <- spotify_data %>%
     time_signature = factor(time_signature),
     track_genre = factor(track_genre)
          )
+
+spotify_data %>%
+  filter(time_signature == 1)

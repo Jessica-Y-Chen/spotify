@@ -259,6 +259,13 @@ ggsave(
   height = 5
 )
 
+# danceability exploration
+ggplot(spotify_data, aes(x = time_signature, y = danceability)) + 
+  geom_boxplot() 
+
+
+
+
 
 numeric_data <- spotify_data %>% select(where(is.numeric), -`...1`, -time_signature, -mode, -key)
 correlation2 <- cor(numeric_data, use = "complete.obs") 
@@ -274,3 +281,8 @@ ggplot(correlation2, aes(x = Var1, y = Var2, fill = Freq)) +
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1)) +
   labs(title = "Numeric Metric Correlation Heatmap", x = "", y = "")
 
+
+temp_temp <- spotify_data %>%
+  filter(popularity >= 75)
+
+unique(temp_temp$track_genre)
