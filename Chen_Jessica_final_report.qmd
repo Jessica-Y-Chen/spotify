@@ -139,6 +139,8 @@ Plotting all the Spotify audio features against one another in a correlation hea
 We also observe a strong negative correlation between acousticness and energy. This could be because acoustic songs are generally not very fast or noisy, so the more acoustic a song is, the lower energy Spotify determines it to be. We also observe weak negative correlations between instrumentalness and valence, danceability, and energy. This could mean that instrumental songs are generally not as noisy or fast, also making them feel less happy.
 
 ### Other Variables
+
+#### Univariate Analysis
 ::: {layout-ncol=2}
 ![Distribution of Popularity](plots/pop_plot.png){#fig-pop}
 
@@ -157,7 +159,6 @@ We also observe a strong negative correlation between acousticness and energy. T
 ![Distribution of Genres](plots/genre_plot.png){#fig-genre}
 :::
 
-#### Univariate Analysis
 Taking a look at some of the other variables, we can get a broad idea of how they're distributed. According to @fig-pop, popularity follows a loose bell curve, with the exception of a large amount of songs with 0 popularity. Song length has a unimodal distribution according to @fig-dur, with its peak around 200,000 ms (approx. 3.33 minutes) long. It is important to note that this plot is filtered for a `duration_ms` of less than 750,000, as there were outliers that made the majority of the histogram unreadible otherwise.
 
 As seen in @fig-exp and @fig-mode, most songs are not explicit and more songs are in major, not minor. Distribution of key signature in @fig-key is somewhat even, with the exception of D#/Eb which is much lower than the others. There are also more songs in the G and C keys than the rest. 
@@ -169,7 +170,15 @@ Finally, observing @fig-genre, we can see the loose distribution of genres in th
 
 ![Numeric Metric Correlation Heatmap](plots/num_heatmap.png){#fig-num-heat}
 
-Expanding our heatmap from @fig-spot-map to include all the numeric variables, we get @fig-num-heat. 
+Expanding our heatmap from @fig-spot-map to include all the numeric variables, we get @fig-num-heat. Most notably, we observe a very strong correlation between loudness and energy, suggesting that song loudness may play a large part in Spotify's calculations in their energy metric. We also see a strong negative correlation between loudness and acousticness, and loudness and instrumentalness, which makes sense considering its correlation with energy. There is also a weak correlation between loudness and tempo and energy and tempo, suggesting that louder and more energetic songs tend to be faster. We can also observe a weak correlation between danceability and loudness, and valence and loudness, suggesting that Spotify may utilize loudness in its calculations of these metrics as well, determining louder songs are more danceable and happier.
+
+There is a weak negative correlation between tempo and acousticness, suggesting more acoustic songs may be slower paced. There is a weak positive correlation between song length and instrumentalness, and a weak negative correlation between song length and valence. This makes sense as instrumental pieces, like classical pieces, tend to be longer. It also suggests sadder songs are louder.
+
+Interestingly, there doesn't appear to be much of a correlation between popularity and any other numeric metric.
+
+### Popularity
+
+Thus far, it appears that it is hard to find patterns in the dataset, especially in regards to patterns with popularity, due to the size of the dataset, and how many songs there are with 0 popularity. Thus, I wanted to explore if there are any patterns in the most popular songs within this dataset. For this section, I will be filtering the dataset to only include songs of popularity 50 or more, which is approximately 25% of the dataset.
 
 ## Progress Summary
 Thus far, I have primarily looked at Spotify's various audio feature variables. This includes examining their distributions, as well as their correlations with the `popularity` variable. I also ended up changing my dataset to a different Spotify dataset, as I realized my previous one was only the top songs on Spotify from 2023, and I wished to see a more complete picture of songs from other years as well. Thus, I pivoted to a dataset with significantly more observations.  

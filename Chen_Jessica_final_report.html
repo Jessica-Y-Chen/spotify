@@ -3096,7 +3096,7 @@ Data Science 1 with R (STAT 301-1)</div><p></p>
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">2024-12-08<br>23:53 (-08:00)</p>
+      <p class="date">2024-12-09<br>23:12 (-08:00)</p>
     </div>
   </div>
   
@@ -3526,7 +3526,9 @@ Figure 24: Numeric Metric Correlation Heatmap
 </figcaption>
 </figure>
 </div>
-<p>Expanding our heatmap from <a href="#fig-spot-map" class="quarto-xref">Figure 15</a> to include all the numeric variables, we get <a href="#fig-num-heat" class="quarto-xref">Figure 24</a>.</p>
+<p>Expanding our heatmap from <a href="#fig-spot-map" class="quarto-xref">Figure 15</a> to include all the numeric variables, we get <a href="#fig-num-heat" class="quarto-xref">Figure 24</a>. Most notably, we observe a very strong correlation between loudness and energy, suggesting that song loudness may play a large part in Spotify’s calculations in their energy metric. We also see a strong negative correlation between loudness and acousticness, and loudness and instrumentalness, which makes sense considering its correlation with energy. There is also a weak correlation between loudness and tempo and energy and tempo, suggesting that louder and more energetic songs tend to be faster. We can also observe a weak correlation between danceability and loudness, and valence and loudness, suggesting that Spotify may utilize loudness in its calculations of these metrics as well, determining louder songs are more danceable and happier.</p>
+<p>There is a weak negative correlation between tempo and acousticness, suggesting more acoustic songs may be slower paced. There is a weak positive correlation between song length and instrumentalness, and a weak negative correlation between song length and valence. This makes sense as instrumental pieces, like classical pieces, tend to be longer. It also suggests sadder songs are louder.</p>
+<p>Interestingly, there doesn’t appear to be much of a correlation between popularity and any other numeric metric.</p>
 </section>
 </section>
 </section>
