@@ -160,20 +160,3 @@ spotify_data <- spotify_data %>%
   mutate(broad_genre = recode(track_genre, !!!genre_mapping))
 
 unique(spotify_data$broad_genre)
-
-
-
-
-# lskdfjlaskdjflksajdfjkadsjfklasdjlfjasdklfjlakdj COME BACK TO THIS
-ggplot(spotify_data, aes(x = broad_genre, y = popularity)) +
-  geom_boxplot() +
-  labs(title = "Track Popularity by Genre", x = "Genre", y = "Popularity") +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1))
-
-
-ggplot(spotify_data, aes(x = energy)) +
-  geom_histogram(binwidth = 0.05, fill = "skyblue", color = "black") +
-  facet_wrap(~ broad_genre) +
-  labs(title = "Energy Distribution by Genre", x = "Energy", y = "Count") +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1))
-

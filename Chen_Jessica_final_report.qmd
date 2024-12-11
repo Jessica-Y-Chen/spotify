@@ -143,6 +143,30 @@ We also observe a strong negative correlation between acousticness and energy. T
 ### Other Variables
 
 #### Univariate Analysis
+
+```{r}
+#| label: agg-pop
+#| echo: FALSE
+
+top_genres <- spotify_data %>%
+  group_by(track_genre) %>%
+  summarize(agg_pop = sum(popularity)) %>%
+  arrange(desc(agg_pop)) %>%
+  head(10)
+
+bot_genres <- spotify_data %>%
+  group_by(track_genre) %>%
+  summarize(agg_pop = sum(popularity)) %>%
+  arrange(agg_pop) %>%
+  head(10)
+
+kable(top_genres, caption = "Most Popular Genres")
+
+kable(bot_genres, caption = "Least Popular Genres")
+```
+
+First observing the `track_genre` variable, we see that each genre has exactly 1000 values. Thus, by summing the total popularity of all the songs in each genre, we can get an approximate aggregated popularity level of each genre. As we see in the above tables, the most popular genres appear to be pop-film, k-pop, and chill, and the least popular genres appear to be iranian, romance, and latin. Interestingly, the most popular genres seem to be around 300 times more popular than the least popular ones.
+
 ::: {layout-ncol=2}
 ![Distribution of Popularity](plots/pop_plot.png){#fig-pop}
 
@@ -169,6 +193,16 @@ According to @fig-loud, the distribution of song loudness is unimodal and left-s
 
 Finally, observing @fig-genre, we can see the loose distribution of genres in this dataset. These are based off of broad genre categories that I created to group together the 114 different genres in the original dataset. Each of the original 114 different genres had 1000 songs in the dataset, so the distribution in @fig-genre is partially based on how I grouped them. Thus, there could be some inconsistencies or gray areas based on my personal judgement of music genre categories. However, looking at @fig-genre, we can loosely see that there are the most songs in the genres World Music, Rock/Metal, and Electronic/Dance, and there are the least in Country/Folk and Theatrical/Film.
 
+#### Bivariate Analysis
+
+![Energy Distribution by Genre](plots/energy_genre.png){#fig-energy-gen}
+
+Observing @fig-energy-gen, we can see that the distribution of energy differs quite greatly by genre. The genre that aligns most similarly to the overall distribution of the energy variable is Rock/Metal, which has the highest distribution of energy as well. The World Music and Electronic/Dance genres have a similar distribution of energy to each other, both with a left-skew. The Pop/Contemporary genre has a relatively symmetrical distribution, which is interesting as I expected it to be higher energy. The Ambient/Niche and Classical/Jazz genres have the greatest right-skew, which makes sense, as they tend to be less upbeat.
+
+![Track Popularity by Genre](plots/genre_pop.png){#fig-genre-pop}
+
+Looking at @fig-genre-pop, we can see that Pop/Contemporary appears to be the most popular genre, with the highest median. Classical/Jazz, Theatrical/Film, and Country/Folk have the lowest median track popularity. Interestingly, although Hip Hop/RNB has the second highest median popularity, it also has the widest lower quartile, reaching all the way down to zero popularity. The Theatrical/Film genre seems to have the shortest range, as well as the shortest lower quartile. 
+
 #### Multivariate Analysis
 
 ![Numeric Metric Correlation Heatmap](plots/num_heatmap.png){#fig-num-heat}
@@ -181,9 +215,9 @@ Interestingly, there doesn't appear to be much of a correlation between populari
 
 ### Popularity
 
-Thus far, it appears that it is hard to find patterns in the dataset, especially in regards to patterns with popularity, due to the size of the dataset, and how many songs there are with 0 popularity. Thus, I wanted to explore if there are any patterns in the most popular songs within this dataset. For this section, I will be filtering the dataset to only include songs of popularity 50 or more, which is approximately 25% of the dataset.
+Thus far, it appears that it is hard to find patterns in the dataset, especially in regards to patterns with popularity, due to the size of the dataset and how many songs there are with 0 popularity. Thus, I wanted to explore if there are any patterns in the most popular songs within this dataset. For this section, I will be filtering the dataset to only include the most popular songs with a popularity of 70 or more, which is approximately 5% of the dataset.
 
-#### Univariate Analysis
+#### Overview
 
 ```{r}
 #| label: popular-data
@@ -196,10 +230,10 @@ spotify_longer <- spotify_data %>%
 
 # filter by popularity
 spotify_pop <- spotify_data %>%
-  filter(popularity >= 50)
+  filter(popularity >= 70)
 
 spotify_pop_long <- spotify_longer %>%
-  filter(popularity >= 50)
+  filter(popularity >= 70)
 
 # top artists
 top_artists <- spotify_pop_long %>%
@@ -223,7 +257,13 @@ kable(top_artists, caption = "Most Recurring Artists in Most Popular Songs")
 
 kable(top_albums, caption = "Most Recurring Albums in Most Popular Songs")
 ```
-Taking a look at the 10 most recurring artists and albums within this filtered dataset of the most popular songs, we see some interesting results. There is a pretty wide range in genre and culture of the most popular artists and albums. For example, there are 3 Indian artists in the top 10, alongside some other classic artists like The Beatles and Elvis Presley. The top albums show a similarly wide range, with some being by the top artists, like "Abbey Road" by the Beatles, and others not, like "Hamilton (Original Broadway Cast Recording)."
+Taking a look at the 10 most recurring artists and albums within this filtered dataset of the most popular songs, we see some interesting results. There is a pretty wide range in genre and culture of the most popular artists and albums. For example, there are multiple Latinx artists in the top 10, a K-pop artist, as well as American pop artists like the Chainsmokers. The top albums show a similarly wide range, with some being by the top artists, like "Un Verano Sin Ti	" by Bad Bunny, and others not, like "AM" by the Arctic Monkeys.
+
+#### Univariate Analysis
+
+![Pie Chart by Genre of All Songs](plots/all_genre.png){#fig-all-genre}
+
+![Pie Chart by Genre of Top Songs](plots/top_genre.png){#fig-top-genre}
 
 
 

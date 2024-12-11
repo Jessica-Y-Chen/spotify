@@ -10,6 +10,19 @@ skimr::skim_without_charts(spotify_data)
 
 # univariate analysis ----
 
+# genres
+spotify_data %>%
+  group_by(track_genre) %>%
+  summarize(agg_pop = sum(popularity)) %>%
+  arrange(desc(agg_pop)) %>%
+  head(10)
+
+spotify_data %>%
+  group_by(track_genre) %>%
+  summarize(agg_pop = sum(popularity)) %>%
+  arrange(agg_pop) %>%
+  head(10)
+
 # popularity
 pop_plot <- ggplot(spotify_data, aes(x = popularity)) +
   geom_histogram(color = "black", fill = "indianred") +
@@ -117,6 +130,36 @@ ggsave(
   plot = genre_plot,
   width = 5,
   height = 4
+)
+
+# bivariate analysis ----
+
+# energy distribution by genre
+energy_genre <- ggplot(spotify_data, aes(x = energy)) +
+  geom_histogram(binwidth = 0.05, fill = "skyblue", color = "black") +
+  facet_wrap(~ broad_genre) +
+  labs(title = "Energy Distribution by Genre", x = "Energy", y = "Count") +
+  theme_minimal()
+
+ggsave(
+  filename = "plots/energy_genre.png", 
+  plot = energy_genre,
+  width = 7,
+  height = 6
+)
+
+# popularity distribution by genre
+genre_pop <- ggplot(spotify_data, aes(x = broad_genre, y = popularity)) +
+  geom_boxplot(fill = "skyblue", alpha = 0.3) +
+  labs(title = "Track Popularity by Genre", x = "Genre", y = "Popularity") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) 
+
+ggsave(
+  filename = "plots/genre_pop.png", 
+  plot = genre_pop,
+  width = 7,
+  height = 6
 )
 
 # multivariate analysis ----
