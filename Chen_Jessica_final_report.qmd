@@ -68,6 +68,8 @@ This dataset has 21 variables and 114,000 observations. There are 5 character va
 
 Another issue with the data lies within the `time_signature` variable. The documentation in the dataset states that its values should range from 3 to 7, indicating time signatures of 3/4 to 7/4. However, when actually examining the dataset, it appears the variable actually ranges in values from 0 to 5. Upon further investigation, it appears that songs classified as 0/4 time signature are primarily white noise. However, songs classified as 1/4 time signature appear to be misclassified, or have some sort of time signature change in them. There also appear to be misclassified songs identified as 5/4 time signature, like "Into the Unknown," which is actually in 6/4. Thus, due to its inconsistencies, I will be excluding the `time_signature` variable from this exploration. 
 
+Additionally, there appear to be some issues with genre labeling and classification in the `track_genre` variable. For example, there are some Indian songs that are labeled as k-pop. However, for the purpose of this EDA, I will be assuming that the genres are generally correctly labeled, especially since much of the genre EDA I will be doing will be based off broader general genre categories, through the variable `broad_genre` I create to group the smaller genres in the `track_genre` varaible.
+
 ## Explorations
 
 ### Spotify's own "audio features"
@@ -157,6 +159,7 @@ We also observe a strong negative correlation between acousticness and energy. T
 ![Distribution of Tempo](plots/tempo_plot.png){#fig-tempo}
 
 ![Distribution of Genres](plots/genre_plot.png){#fig-genre}
+
 :::
 
 Taking a look at some of the other variables, we can get a broad idea of how they're distributed. According to @fig-pop, popularity follows a loose bell curve, with the exception of a large amount of songs with 0 popularity. Song length has a unimodal distribution according to @fig-dur, with its peak around 200,000 ms (approx. 3.33 minutes) long. It is important to note that this plot is filtered for a `duration_ms` of less than 750,000, as there were outliers that made the majority of the histogram unreadible otherwise.
@@ -179,6 +182,50 @@ Interestingly, there doesn't appear to be much of a correlation between populari
 ### Popularity
 
 Thus far, it appears that it is hard to find patterns in the dataset, especially in regards to patterns with popularity, due to the size of the dataset, and how many songs there are with 0 popularity. Thus, I wanted to explore if there are any patterns in the most popular songs within this dataset. For this section, I will be filtering the dataset to only include songs of popularity 50 or more, which is approximately 25% of the dataset.
+
+#### Univariate Analysis
+
+```{r}
+#| label: popular-data
+#| echo: FALSE
+
+# lengthen dataset
+
+spotify_longer <- spotify_data %>%
+  separate_rows(artists, sep = ";")
+
+# filter by popularity
+spotify_pop <- spotify_data %>%
+  filter(popularity >= 50)
+
+spotify_pop_long <- spotify_longer %>%
+  filter(popularity >= 50)
+
+# top artists
+top_artists <- spotify_pop_long %>%
+  summarize(
+    n = n(),
+    .by = artists
+  ) %>%
+  arrange(desc(n)) %>%
+  head(10)
+
+# top albums
+top_albums <- spotify_pop %>%
+  summarize(
+    n = n(),
+    .by = album_name
+  ) %>%
+  arrange(desc(n)) %>%
+  head(10)
+
+kable(top_artists, caption = "Most Recurring Artists in Most Popular Songs")
+
+kable(top_albums, caption = "Most Recurring Albums in Most Popular Songs")
+```
+Taking a look at the 10 most recurring artists and albums within this filtered dataset of the most popular songs, we see some interesting results. There is a pretty wide range in genre and culture of the most popular artists and albums. For example, there are 3 Indian artists in the top 10, alongside some other classic artists like The Beatles and Elvis Presley. The top albums show a similarly wide range, with some being by the top artists, like "Abbey Road" by the Beatles, and others not, like "Hamilton (Original Broadway Cast Recording)."
+
+
 
 ## Progress Summary
 Thus far, I have primarily looked at Spotify's various audio feature variables. This includes examining their distributions, as well as their correlations with the `popularity` variable. I also ended up changing my dataset to a different Spotify dataset, as I realized my previous one was only the top songs on Spotify from 2023, and I wished to see a more complete picture of songs from other years as well. Thus, I pivoted to a dataset with significantly more observations.  

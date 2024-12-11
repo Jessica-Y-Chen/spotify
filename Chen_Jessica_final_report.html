@@ -3066,6 +3066,7 @@ vertical-align: -.125em;
   <li><a href="#univariate-analysis-1" id="toc-univariate-analysis-1" class="nav-link" data-scroll-target="#univariate-analysis-1">Univariate Analysis</a></li>
   <li><a href="#multivariate-analysis-1" id="toc-multivariate-analysis-1" class="nav-link" data-scroll-target="#multivariate-analysis-1">Multivariate Analysis</a></li>
   </ul></li>
+  <li><a href="#popularity" id="toc-popularity" class="nav-link" data-scroll-target="#popularity">Popularity</a></li>
   </ul></li>
   <li><a href="#progress-summary" id="toc-progress-summary" class="nav-link" data-scroll-target="#progress-summary">Progress Summary</a></li>
   </ul>
@@ -3096,7 +3097,7 @@ Data Science 1 with R (STAT 301-1)</div><p></p>
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">2024-12-09<br>23:12 (-08:00)</p>
+      <p class="date">2024-12-10<br>21:04 (-08:00)</p>
     </div>
   </div>
   
@@ -3161,6 +3162,7 @@ Github Repo Link
 </div>
 <p>This dataset has 21 variables and 114,000 observations. There are 5 character variables, 15 numeric variables, and 1 logical variable. There are three variables with missingness, <code>artists</code>, <code>album_name</code>, and <code>track_name</code>. However, there is only 1 missing value from each, meaning it shouldn’t be a big issue. The data appears to be mostly tidy. It could take some time to ensure all character variables are properly formatted and standardized, like with artist names. There also could be an issue with the <code>artists</code> variable, which can have more than one artist listed if there is more than one artist on a song. Because the <code>artists</code> variable can have more than one artist, they may need to be separated to properly analyze how frequently specific artists appear. There are also 114 different genres in <code>track_genre</code>, which could benefit from recategorization into broader categories.</p>
 <p>Another issue with the data lies within the <code>time_signature</code> variable. The documentation in the dataset states that its values should range from 3 to 7, indicating time signatures of 3/4 to 7/4. However, when actually examining the dataset, it appears the variable actually ranges in values from 0 to 5. Upon further investigation, it appears that songs classified as 0/4 time signature are primarily white noise. However, songs classified as 1/4 time signature appear to be misclassified, or have some sort of time signature change in them. There also appear to be misclassified songs identified as 5/4 time signature, like “Into the Unknown,” which is actually in 6/4. Thus, due to its inconsistencies, I will be excluding the <code>time_signature</code> variable from this exploration.</p>
+<p>Additionally, there appear to be some issues with genre labeling and classification in the <code>track_genre</code> variable. For example, there are some Indian songs that are labeled as k-pop. However, for the purpose of this EDA, I will be assuming that the genres are generally correctly labeled, especially since much of the genre EDA I will be doing will be based off broader general genre categories, through the variable <code>broad_genre</code> I create to group the smaller genres in the <code>track_genre</code> varaible.</p>
 </section>
 <section id="explorations" class="level2">
 <h2 class="anchored" data-anchor-id="explorations">Explorations</h2>
@@ -3399,6 +3401,8 @@ Figure 15: Spotify Audio Feature Heatmap
 </section>
 <section id="other-variables" class="level3">
 <h3 class="anchored" data-anchor-id="other-variables">Other Variables</h3>
+<section id="univariate-analysis-1" class="level4">
+<h4 class="anchored" data-anchor-id="univariate-analysis-1">Univariate Analysis</h4>
 <div>
 
 </div>
@@ -3508,8 +3512,6 @@ Figure 23: Distribution of Genres
 </div>
 </div>
 </div>
-<section id="univariate-analysis-1" class="level4">
-<h4 class="anchored" data-anchor-id="univariate-analysis-1">Univariate Analysis</h4>
 <p>Taking a look at some of the other variables, we can get a broad idea of how they’re distributed. According to <a href="#fig-pop" class="quarto-xref">Figure 16</a>, popularity follows a loose bell curve, with the exception of a large amount of songs with 0 popularity. Song length has a unimodal distribution according to <a href="#fig-dur" class="quarto-xref">Figure 17</a>, with its peak around 200,000 ms (approx. 3.33 minutes) long. It is important to note that this plot is filtered for a <code>duration_ms</code> of less than 750,000, as there were outliers that made the majority of the histogram unreadible otherwise.</p>
 <p>As seen in <a href="#fig-exp" class="quarto-xref">Figure 18</a> and <a href="#fig-mode" class="quarto-xref">Figure 21</a>, most songs are not explicit and more songs are in major, not minor. Distribution of key signature in <a href="#fig-key" class="quarto-xref">Figure 19</a> is somewhat even, with the exception of D#/Eb which is much lower than the others. There are also more songs in the G and C keys than the rest. According to <a href="#fig-loud" class="quarto-xref">Figure 20</a>, the distribution of song loudness is unimodal and left-skewed, with its peak around -5 decibels. This histogram’s data is also filtered for <code>loudness</code> greater or equal than -40 decibels, as otherwise outliers made the data illegible. In <a href="#fig-tempo" class="quarto-xref">Figure 22</a>, the distribution is also somewhat unimodal. There is a very high peak around 125 BPM.</p>
 <p>Finally, observing <a href="#fig-genre" class="quarto-xref">Figure 23</a>, we can see the loose distribution of genres in this dataset. These are based off of broad genre categories that I created to group together the 114 different genres in the original dataset. Each of the original 114 different genres had 1000 songs in the dataset, so the distribution in <a href="#fig-genre" class="quarto-xref">Figure 23</a> is partially based on how I grouped them. Thus, there could be some inconsistencies or gray areas based on my personal judgement of music genre categories. However, looking at <a href="#fig-genre" class="quarto-xref">Figure 23</a>, we can loosely see that there are the most songs in the genres World Music, Rock/Metal, and Electronic/Dance, and there are the least in Country/Folk and Theatrical/Film.</p>
@@ -3530,6 +3532,118 @@ Figure 24: Numeric Metric Correlation Heatmap
 <p>There is a weak negative correlation between tempo and acousticness, suggesting more acoustic songs may be slower paced. There is a weak positive correlation between song length and instrumentalness, and a weak negative correlation between song length and valence. This makes sense as instrumental pieces, like classical pieces, tend to be longer. It also suggests sadder songs are louder.</p>
 <p>Interestingly, there doesn’t appear to be much of a correlation between popularity and any other numeric metric.</p>
 </section>
+</section>
+<section id="popularity" class="level3">
+<h3 class="anchored" data-anchor-id="popularity">Popularity</h3>
+<p>Thus far, it appears that it is hard to find patterns in the dataset, especially in regards to patterns with popularity, due to the size of the dataset, and how many songs there are with 0 popularity. Thus, I wanted to explore if there are any patterns in the most popular songs within this dataset. For this section, I will be filtering the dataset to only include songs of popularity 50 or more, which is approximately 25% of the dataset.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Most Recurring Artists in Most Popular Songs</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">artists</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">The Beatles</td>
+<td style="text-align: right;">276</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Arijit Singh</td>
+<td style="text-align: right;">258</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pritam</td>
+<td style="text-align: right;">215</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BTS</td>
+<td style="text-align: right;">184</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Linkin Park</td>
+<td style="text-align: right;">168</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Elvis Presley</td>
+<td style="text-align: right;">151</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ILLENIUM</td>
+<td style="text-align: right;">145</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bad Bunny</td>
+<td style="text-align: right;">145</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Yuvan Shankar Raja</td>
+<td style="text-align: right;">136</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ozuna</td>
+<td style="text-align: right;">133</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Most Recurring Albums in Most Popular Songs</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">album_name</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hamilton (Original Broadway Cast Recording)</td>
+<td style="text-align: right;">126</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">OzuTochi</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Un Verano Sin Ti</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Different World</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Awake</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Return of the Dream Canteen</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Funk Wav Bounces Vol. 2</td>
+<td style="text-align: right;">44</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Carte Blanche</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Baaraat</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Paradise Again</td>
+<td style="text-align: right;">41</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </section>
 </section>
 <section id="progress-summary" class="level2">

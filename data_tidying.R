@@ -10,6 +10,18 @@ skimr::skim_without_charts(spotify_data)
 spotify_data %>%
   summarize(across(everything(), ~ n_distinct(.)))
 
+summary_stats <- skim(spotify_data) %>%
+  filter(n_missing > 0) %>%
+  select(skim_variable, n_missing, complete_rate) %>%
+  rename(
+    Variable = skim_variable,
+    `Missing Values` = n_missing,
+    `Complete Rate` = complete_rate
+  )
+
+# Display the table in HTML format
+kable(summary_stats, caption = "Missingness of Spotify Dataset")
+
 # make some variables categorical
 spotify_data <- spotify_data %>%
   mutate(
@@ -147,15 +159,9 @@ genre_mapping <- c(
 spotify_data <- spotify_data %>%
   mutate(broad_genre = recode(track_genre, !!!genre_mapping))
 
-unique(temp$broad_genre)
+unique(spotify_data$broad_genre)
 
-spotify_longer %>%
-  filter(popularity >= 50) %>%
-  summarize(
-    n = n(),
-    .by = artists
-  ) %>%
-  arrange(desc(n))
+
 
 
 # lskdfjlaskdjflksajdfjkadsjfklasdjlfjasdklfjlakdj COME BACK TO THIS
