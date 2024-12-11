@@ -261,11 +261,34 @@ Taking a look at the 10 most recurring artists and albums within this filtered d
 
 #### Univariate Analysis
 
+::: {layout-ncol=2}
 ![Pie Chart by Genre of All Songs](plots/all_genre.png){#fig-all-genre}
 
 ![Pie Chart by Genre of Top Songs](plots/top_genre.png){#fig-top-genre}
 
+:::
 
+Comparing @fig-all-genre and @fig-top-genre side by side, we can see that the distribution of genres between the top 5% of songs versus all songs is quite different. Most notably, there are significantly more Pop/Contemporary songs in the top songs than overall. There are also significantly fewer Ambient/Niche, Theatrical/Film, World Music, and Classical/Jazz songs. There seems to be slightly more Hip Hop/RNB songs within the top songs as well.
+
+#### Bivariate Analysis
+
+![Loudness vs Energy for Top Songs](plots/loud_pop.png){#fig-loud-pop}
+
+Observing @fig-loud-pop, we can see that in the top 5% of songs, the vast majority of them lie between -15 and 0 decibels of loudness. Within that range, there also appears to be an almost linear relationship between loudness and energy, which aligns with our observations in @fig-num-heat of a high correlation between loudness and energy in the overall dataset.
+
+![Explicitness vs Popularity in Top Songs](plots/explicit_5.png){#fig-exp-5}
+
+According to @fig-exp-5, we can see that there is a slightly higher proportion of songs that are explicit within the top 5% most popular songs in comparison to the entire dataset. This could be because people gravitate more towards explicit songs, but it could also be because instrumental songs are not as represented in the top 5% of songs, reducing the proportion of unexplicit songs. 
+
+![Duration vs Tempo in Top Songs](plots/tempo_dur.png){#fig-tempo-dur}
+
+Looking at @fig-tempo-dur, we can see that the length of songs in the top 5% of popularity appears to primarily remain within the 1.5 to 3 minute range which aligns with the distribution in @fig-dur of the overall dataset. The tempo of songs in the top 5% also appears to stay mostly within the 75 to 175 BPM range, which is similar to that of @fig-tempo. More interestingly, there appears to be clusters of songs around the 100 and 125 BPM marks, reflecting popular BPMs in popular songs.
+
+#### Multivariate analysis
+
+![Correlation Heatmap for Most Popular Songs](plots/corr_pop.png){#fig-corr-pop}
+
+Looking at @fig-corr-pop, we can see a lot of similar trends within the heatmap for the 5% most popular songs as with the overall dataset in @fig-num-heat. However, @fig-corr-pop appears to display stronger correlations on a lot of different metrics. For example, while there was essentially no correlation between any metric and popularity in @fig-num-heat, in @fig-corr-pop, there's weak correlations between popularity and valence, loudness, and danceability, and a weak negative correlations between popularity, instrumentalness, and acousticness. There is also a weak correlation now between danceability and song length. 
 
 ## Progress Summary
 Thus far, I have primarily looked at Spotify's various audio feature variables. This includes examining their distributions, as well as their correlations with the `popularity` variable. I also ended up changing my dataset to a different Spotify dataset, as I realized my previous one was only the top songs on Spotify from 2023, and I wished to see a more complete picture of songs from other years as well. Thus, I pivoted to a dataset with significantly more observations.  

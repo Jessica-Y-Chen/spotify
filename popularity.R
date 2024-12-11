@@ -48,7 +48,7 @@ top_genre <- ggplot(spotify_pop, aes(x = "", fill = factor(broad_genre))) +
   labs(fill="Genre", 
        x=NULL, 
        y=NULL, 
-       title="Top Songs Pie Chart of Genre") +
+       title="Top Songs Genre Pie Chart") +
   coord_polar(theta = "y", start = 0)
 
 ggsave(
@@ -58,7 +58,7 @@ ggsave(
   height = 6
 )
 
-all_genre <- ggplot(spotify_pop, aes(x = "", fill = factor(broad_genre))) + 
+all_genre <- ggplot(spotify_data, aes(x = "", fill = factor(broad_genre))) + 
   geom_bar(width = 1) +
   theme_minimal() +
   theme(axis.line = element_blank(), 
@@ -68,7 +68,7 @@ all_genre <- ggplot(spotify_pop, aes(x = "", fill = factor(broad_genre))) +
   labs(fill="Genre", 
        x=NULL, 
        y=NULL, 
-       title="Top Songs Pie Chart of Genre") +
+       title="All Songs Genre Pie Chart") +
   coord_polar(theta = "y", start = 0)
 
 ggsave(
@@ -77,6 +77,7 @@ ggsave(
   width = 6,
   height = 6
 )
+
 # distribution of keys 
 key_counts <- spotify_pop %>%
   group_by(key) %>%
@@ -109,6 +110,57 @@ ggsave(
   height = 6
 )
 
+# Bivariate Analysis ----
+
+# loudness vs energy
+loud_pop <- ggplot(spotify_pop, aes(x = loudness, y = energy)) +
+  geom_point(alpha = 0.3, size = 1) +
+  labs(title = "Loudness vs Energy for Top Songs") +
+  theme_minimal()
+
+ggsave(
+  filename = "plots/loud_pop.png",
+  plot = loud_pop,
+  width = 6,
+  height = 5
+)
+
+# explicit vs popularity
+explicit_5 <- spotify_data %>%
+  mutate(popularity >= 70) %>%
+  ggplot(aes(x = `popularity >= 70`, fill = explicit)) +
+  geom_bar(position = "fill") +
+  theme_minimal() +
+  labs(title = "Proportion of Explicit Songs in Top 5%",
+       x = "Popularity in Top 5%",
+       y = "Count",
+       fill = "Explicit")
+
+ggsave(
+  filename = "plots/explicit_5.png",
+  plot = explicit_5,
+  width = 6,
+  height = 5
+)
+
+# duration vs tempo
+tempo_dur <- ggplot(spotify_pop, aes(x = duration_ms, y = tempo)) +
+  geom_point(alpha = 0.3, size = 1) +
+  theme_minimal() +
+  labs(title = "Duration vs Tempo for Top Songs",
+       x = "Duration (ms)",
+       y = "Tempo (BPM)")
+
+ggsave(
+  filename = "plots/tempo_dur.png",
+  plot = tempo_dur,
+  width = 6,
+  height = 5
+)
+
+
+# Multivariate Analysis ----
+
 # correlation heatmap
 numeric_data_pop <- spotify_pop %>% select(where(is.numeric), -`...1`, -time_signature, -mode, -key)
 correlation3 <- cor(numeric_data_pop, use = "complete.obs") 
@@ -122,7 +174,7 @@ corr_pop <- ggplot(correlation3, aes(x = Var1, y = Var2, fill = Freq)) +
                        name = "Correlation") +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1)) +
-  labs(title = "Numeric Metric Correlation Heatmap", x = "", y = "")
+  labs(title = "Numeric Metric Correlation Heatmap for Most Popular Songs", x = "", y = "")
 
 ggsave(
   filename = "plots/corr_pop.png", 
@@ -130,3 +182,4 @@ ggsave(
   width = 7,
   height = 6
 )
+
