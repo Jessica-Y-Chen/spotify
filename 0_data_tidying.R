@@ -3,7 +3,8 @@
 
 # load data & packages ----
 library(tidyverse)
-spotify_data <- read_csv("data/spotify_data.csv")
+spotify_data <- read_csv("data/raw/spotify_data_raw.csv")
+spotify_codebook <- read_csv("data/spotify_data_codebook.csv")
 
 # data overview ----
 skimr::skim_without_charts(spotify_data)
@@ -160,3 +161,6 @@ spotify_data <- spotify_data %>%
   mutate(broad_genre = recode(track_genre, !!!genre_mapping))
 
 unique(spotify_data$broad_genre)
+
+# write cleaned data into csv
+write_csv(spotify_data, "data/spotify_data.csv")

@@ -3,6 +3,7 @@
 
 # load data & packages ----
 library(tidyverse)
+library(gganimate)
 spotify_data <- read_csv("data/spotify_data.csv")
 
 # data overview ----
@@ -41,6 +42,7 @@ spotify_pop %>%
 top_genre <- ggplot(spotify_pop, aes(x = "", fill = factor(broad_genre))) + 
   geom_bar(width = 1) +
   theme_minimal() +
+  scale_fill_brewer(palette = "Spectral") +
   theme(axis.line = element_blank(), 
         panel.grid = element_blank(),
         axis.text = element_blank(),
@@ -61,6 +63,7 @@ ggsave(
 all_genre <- ggplot(spotify_data, aes(x = "", fill = factor(broad_genre))) + 
   geom_bar(width = 1) +
   theme_minimal() +
+  scale_fill_brewer(palette = "Spectral") +
   theme(axis.line = element_blank(), 
         panel.grid = element_blank(),
         axis.text = element_blank(),
@@ -182,4 +185,3 @@ ggsave(
   width = 7,
   height = 6
 )
-
