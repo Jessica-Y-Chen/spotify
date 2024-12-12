@@ -3,7 +3,6 @@
 
 # load data & packages ----
 library(tidyverse)
-library(gganimate)
 spotify_data <- read_csv("data/spotify_data.csv")
 
 # data overview ----
