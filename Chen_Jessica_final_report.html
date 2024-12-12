@@ -8,7 +8,7 @@
 
 <meta name="author" content="Jessica Chen">
 
-<title>PM2 Jessica Chen</title>
+<title>Final Report Jessica Chen</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -3104,7 +3104,7 @@ Data Science 1 with R (STAT 301-1)</div><p></p>
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">2024-12-12<br>13:58 (-08:00)</p>
+      <p class="date">2024-12-12<br>14:28 (-08:00)</p>
     </div>
   </div>
   
@@ -3131,8 +3131,8 @@ Github Repo Link
 </div>
 <section id="introduction" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>The data source is a dataset on Kaggle<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> with 114,000 Spotify songs. This dataset was originally scraped from Spotify’s web API. It has information on 114,000 of Spotify’s songs, alongside relevant statistics like charts, bpm, key, and Spotify’s various own “audio feature” statistics (ie. danceability, valence, energy, etc.). I accessed this dataset on November 26th, 2024.</p>
-<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup> Pandya, M. (2022, October 22). <em>Spotify Tracks Dataset</em>. Kaggle. <a href="https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset/data">https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset/data</a></p></div></div><p>I picked this data because it is personally interesting to me. I love music, and I use Spotify every day. I’m curious about if there are any specific metrics that make certain songs more popular than others. I’m also curious as to how Spotify quantifies its various metrics (ie. “danceability”, “energy”, etc.). Specific questions I’d have are: Is there a correlation between any statistics (ie. bpm, Spotify’s own metrics) and popularity? Is there any correlation between objective variables (ie. bpm, loudness, etc.) and Spotify’s metric attributions?</p>
+<p>The data source is a dataset on Kaggle<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> with 114,000 Spotify songs. This dataset was originally scraped from Spotify’s web API. It has information on 114,000 of Spotify’s songs, alongside relevant statistics like popularity, bpm, key, and Spotify’s various own “audio feature” statistics (ie. danceability, valence, energy, etc.). I accessed this dataset on November 26th, 2024.</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup> Pandya, M. (2022, October 22). <em>Spotify Tracks Dataset</em>. Kaggle. <a href="https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset/data">https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset/data</a></p></div></div><p>I picked this data because it is personally interesting to me. I love music, and I use Spotify every day. I’m curious about if there are any specific metrics that make certain songs more popular than others. I’m also curious as to how Spotify quantifies its various metrics (ie. “danceability”, “energy”, etc.). Specific questions I’m exploaring are: Is there a correlation between any statistics (ie. bpm, Spotify’s own metrics) and popularity? Is there any correlation between objective variables (ie. bpm, loudness, etc.) and Spotify’s metric attributions?</p>
 </section>
 <section id="data-overview-quality" class="level2">
 <h2 class="anchored" data-anchor-id="data-overview-quality">Data Overview &amp; Quality</h2>
@@ -3410,7 +3410,7 @@ Figure 15: Spotify Audio Feature Heatmap
 </figcaption>
 </figure>
 </div>
-<p>Plotting all the Spotify audio features against one another in a correlation heatmap, we observe some interesting patterns. There is a moderate positive correlation between valence and danceability, which makes sense as more positive and happy songs are likely more danceable. There is also a weak correlation between energy and valence, and speechiness and liveness. The weak correlation between speechiness and liveness also makes sense, as singers may speak and interact with the crowd in live performances. I expected a stronger correlation between energy and valence, as I imagined happier songs would be higher energy and faster paced.</p>
+<p>Plotting all the Spotify audio features against one another in a correlation heatmap (<a href="#fig-spot-map" class="quarto-xref">Figure 15</a>), we observe some interesting patterns. There is a moderate positive correlation between valence and danceability, which makes sense as more positive and happy songs are likely more danceable. There is also a weak correlation between energy and valence, and speechiness and liveness. The weak correlation between speechiness and liveness also makes sense, as singers may speak and interact with the crowd in live performances. I expected a stronger correlation between energy and valence, as I imagined happier songs would be higher energy and faster paced.</p>
 <p>We also observe a strong negative correlation between acousticness and energy. This could be because acoustic songs are generally not very fast or noisy, so the more acoustic a song is, the lower energy Spotify determines it to be. We also observe weak negative correlations between instrumentalness and valence, danceability, and energy. This could mean that instrumental songs are generally not as noisy or fast, also making them feel less happy.</p>
 </section>
 </section>
@@ -3924,9 +3924,9 @@ Figure 32: Correlation Heatmap for Most Popular Songs
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
 <p>This exploratory data analysis of Spotify’s dataset provides valuable insights into the characteristics of music on the platform, as well as the relationships between Spotify’s audio features, other song attributes, and popularity metrics.</p>
 <p>Features like danceability, energy, and valence exhibit predictable patterns, such as high energy songs often being more danceable and positive. Some features, such as acousticness and energy, show strong inverse correlations, aligning with the expectation that acoustic songs are often softer and less energetic.</p>
-<p>Popularity across genres is highly variable, with genres like pop-film and k-pop dominating, while others like Iranian and romance lag behind. The bell-curve distribution of popularity highlights a clustering of moderately popular songs, alongside an extreme spike of songs with zero popularity, indicating that most songs on Spotify are almost not played at all.</p>
+<p>Popularity across genres is highly variable, with genres like pop-film and k-pop dominating, while others like Iranian and romance lag behind. There is a large disparity in popularity between the most and least popular genres. The bell-curve distribution of popularity highlights a clustering of moderately popular songs, alongside an extreme spike of songs with zero popularity, indicating that most songs on Spotify are almost not played at all.</p>
 <p>Most songs are around 3-4 minutes long, non-explicit, and in major keys. The predominance of certain keys, like G and C, could reflect their musical accessibility and appeal. Loudness and tempo follow typical distributions for commercial music, with loudness peaking around -5 decibels and a concentration of tempos in danceable ranges.</p>
-<p>Surprisingly, while the analysis provides an engaging exploration of Spotify’s audio features and song characteristics, it reveals that no single metric strongly predicts popularity. Popularity is likely influenced by a combination of these attributes alongside external factors like marketing, cultural trends, and social media virality. Certain genres, like Pop/Contemporary and Hip Hop/RNB tend to be greater represented within the most popular songs, however it appears there are no metrics that can be used to predict the popularity of any single song.</p>
+<p>Surprisingly, it appears that no single metric strongly predicts popularity. Popularity is likely influenced by a combination of these attributes alongside external factors like marketing, cultural trends, and social media virality. Certain genres, like Pop/Contemporary and Hip Hop/RNB, and more explicit songs tend to be greater represented within the most popular songs, however it appears there are no metrics that can be used to predict the popularity of any single song.</p>
 <p>It was also surprisingly hard to pinpoint many specific metrics (like tempo or key) that were strongly correlated with Spotify’s “audio features.” Other than a strong positive correlation between loudness and energy and a strong negative correlation between loudness and acousticness, most of the other Spotify “audio features” exhibited medium to weak correlations at best with any measurable stats.</p>
 <p>Future analyses could focus on modeling popularity using a multivariate approach, incorporating external data (e.g., streaming trends, playlist placements) to better understand the dynamics of song success. Other future questions to explore could include: How do user demographics influence listening behavior and song preferences? How have listening trends and genre popularities shifted over time?</p>
 </section>

@@ -1,0 +1,167 @@
+---
+title: "Spotify Song Data Exploration Executive Summary"
+subtitle: |
+  | Final Project 
+  | Data Science 1 with R (STAT 301-1)
+author: "Jessica Chen"
+pagetitle: "Executive Summary Jessica Chen"
+date: now
+date-format: "YYYY-MM-DD<br>HH:mm (Z)"
+
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    toc-location: left
+    embed-resources: true
+    link-external-newwindow: true
+
+execute:
+  warning: false
+
+from: markdown+emoji
+reference-location: margin
+citation-location: margin
+---
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+[https://github.com/stat301-1-2024-fall/final-project-1-Jessica-Y-Chen](https://github.com/stat301-1-2024-fall/final-project-1-Jessica-Y-Chen)
+
+:::
+
+
+## Introduction
+
+The data source is a dataset on Kaggle[^1] with 114,000 Spotify songs. It has information on Spotify's songs, alongside relevant statistics like popularity, bpm, key, and Spotify's various own "audio feature" statistics (ie. danceability, valence, energy, etc.). I accessed this dataset on November 26th, 2024.
+
+This report primarily seeks to explore whether there are any specific metrics that make certain songs more popular than others. It also briefly explores if there are any correlation between objective variables (ie. bpm, loudness, etc.) and Spotify's metric attributions.
+
+[^1]: Pandya, M. (2022, October 22). *Spotify Tracks Dataset*. Kaggle. [https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset/data](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset/data)
+
+## Explorations
+
+### Spotify's own "audio features"
+
+![Spotify Audio Feature Heatmap](plots/spotify_heatmap.png){#fig-spot-map}
+
+As observed in @fig-spot-map, there is a moderate positive correlation between valence and danceability, which makes sense as more positive and happy songs are likely more danceable. There is also a weak correlation between energy and valence, and speechiness and liveness. The weak correlation between speechiness and liveness also makes sense, as singers may speak and interact with the crowd in live performances.
+
+We also observe a strong negative correlation between acousticness and energy. This could be because acoustic songs are generally not very fast or noisy, so the more acoustic a song is, the lower energy Spotify determines it to be. We also observe weak negative correlations between instrumentalness and valence, danceability, and energy. This could mean that instrumental songs are generally not as noisy or fast, also making them feel less happy.
+
+### Other Variables
+
+#### Univariate Analysis
+
+```{r}
+#| label: tbl-top
+#| echo: FALSE
+
+library(tidyverse)
+library(knitr)
+spotify_data <- read_csv("data/spotify_data.csv")
+
+top_genres <- spotify_data %>%
+  group_by(track_genre) %>%
+  summarize(agg_pop = sum(popularity)) %>%
+  arrange(desc(agg_pop)) %>%
+  head(10)
+
+kable(top_genres, caption = "Most Popular Genres")
+```
+```{r}
+#| label: tbl-bot
+#| echo: FALSE
+
+bot_genres <- spotify_data %>%
+  group_by(track_genre) %>%
+  summarize(agg_pop = sum(popularity)) %>%
+  arrange(agg_pop) %>%
+  head(10)
+
+kable(bot_genres, caption = "Least Popular Genres")
+```
+
+
+![Distribution of Popularity](plots/pop_plot.png){#fig-pop}
+
+As we see @tbl-top and @tbl-bot, the most popular genres appear to be pop-film, k-pop, and chill, and the least popular genres appear to be iranian, romance, and latin. There is a large disparity between the most and least popular genres, with most popular genres being around 300 times more popular than the least popular ones. Additionally, according to @fig-pop, popularity follows a loose bell curve, with the exception of a large amount of songs with 0 popularity. This indicates that most songs on Spotify are almost not played at all. 
+
+![Track Popularity by Genre](plots/genre_pop.png){#fig-genre-pop}
+
+Looking at @fig-genre-pop, we can see that Pop/Contemporary appears to be the most popular genre, with the highest median. Classical/Jazz, Theatrical/Film, and Country/Folk have the lowest median track popularity. Interestingly, although Hip Hop/RNB has the second highest median popularity, it also has the widest lower quartile, reaching all the way down to zero popularity. The Theatrical/Film genre seems to have the shortest range, as well as the shortest lower quartile. 
+
+![Numeric Metric Correlation Heatmap](plots/num_heatmap.png){#fig-num-heat}
+
+As seen in @fig-num-heat, we observe a very strong correlation between loudness and energy, suggesting that song loudness may play a large part in Spotify's calculations in their energy metric. We also see a strong negative correlation between loudness and acousticness, and loudness and instrumentalness, which makes sense considering its correlation with energy. There is also a weak correlation between loudness and tempo and energy and tempo, suggesting that louder and more energetic songs tend to be faster. We can also observe a weak correlation between danceability and loudness, and valence and loudness, suggesting that Spotify may utilize loudness in its calculations of these metrics as well, determining louder songs are more danceable and happier.
+
+Interestingly, there doesn't appear to be much of a correlation between popularity and any other numeric metric.
+
+### Popularity
+
+```{r}
+#| label: tbl-artist
+#| echo: FALSE
+
+# lengthen dataset
+
+spotify_longer <- spotify_data %>%
+  separate_rows(artists, sep = ";")
+
+# filter by popularity
+spotify_pop <- spotify_data %>%
+  filter(popularity >= 70)
+
+spotify_pop_long <- spotify_longer %>%
+  filter(popularity >= 70)
+
+# top artists
+top_artists <- spotify_pop_long %>%
+  summarize(
+    n = n(),
+    .by = artists
+  ) %>%
+  arrange(desc(n)) %>%
+  head(10)
+
+# top albums
+top_albums <- spotify_pop %>%
+  summarize(
+    n = n(),
+    .by = album_name
+  ) %>%
+  arrange(desc(n)) %>%
+  head(10)
+
+kable(top_artists, caption = "Most Recurring Artists in Most Popular Songs")
+```
+
+```{r}
+#| label: tbl-album
+#| echo: FALSE
+
+kable(top_albums, caption = "Most Recurring Albums in Most Popular Songs")
+```
+
+Filtering the dataset to only include the most popular songs with a popularity of 70 or more (approximately 5% of the dataset), we can observe the 10 most recurring artists and albums. In @tbl-artist and @tbl-album, there is a pretty wide range in genre and culture of the most popular artists and albums. 
+
+::: {layout-ncol=2}
+![Pie Chart by Genre of All Songs](plots/all_genre.png){#fig-all-genre}
+
+![Pie Chart by Genre of Top Songs](plots/top_genre.png){#fig-top-genre}
+:::
+
+Comparing @fig-all-genre and @fig-top-genre side by side, we can see that the distribution of genres between the top 5% of songs versus all songs is quite different. Most notably, there are significantly more Pop/Contemporary songs in the top songs than overall. There are also significantly fewer Ambient/Niche, Theatrical/Film, World Music, and Classical/Jazz songs. There seems to be slightly more Hip Hop/RNB songs within the top songs as well.
+
+## Conclusion
+
+Popularity across genres is highly variable, with genres like pop-film and k-pop dominating, while others like Iranian and romance lag behind.
+The bell-curve distribution of popularity highlights a clustering of moderately popular songs, alongside an extreme spike of songs with zero popularity, indicating that most songs on Spotify are almost not played at all.
+
+Surprisingly, no single metric strongly predicts popularity. Popularity is likely influenced by a combination of these attributes alongside external factors like marketing, cultural trends, and social media virality. Certain genres, like Pop/Contemporary and Hip Hop/RNB tend to be greater represented within the most popular songs, however it appears there are no metrics that can be used to predict the popularity of any single song.
+
+There also don't seem to be many specific metrics (like tempo or key) that are strongly correlated with Spotify's "audio features." Other than a strong positive correlation between loudness and energy and a strong negative correlation between loudness and acousticness, most of the other Spotify "audio features" exhibited medium to weak correlations at best with any measurable stats. 
+
+Future analyses could focus on modeling popularity using a multivariate approach, incorporating external data (e.g., streaming trends, playlist placements) to better understand the dynamics of song success. Other future questions to explore could include: How do user demographics influence listening behavior and song preferences? How have listening trends and genre popularities shifted over time? 
