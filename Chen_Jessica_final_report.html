@@ -3075,7 +3075,7 @@ vertical-align: -.125em;
   <li><a href="#multivariate-analysis-2" id="toc-multivariate-analysis-2" class="nav-link" data-scroll-target="#multivariate-analysis-2">Multivariate analysis</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#progress-summary" id="toc-progress-summary" class="nav-link" data-scroll-target="#progress-summary">Progress Summary</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
 </div>
@@ -3104,7 +3104,7 @@ Data Science 1 with R (STAT 301-1)</div><p></p>
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">2024-12-11<br>21:05 (-08:00)</p>
+      <p class="date">2024-12-12<br>13:58 (-08:00)</p>
     </div>
   </div>
   
@@ -3654,7 +3654,7 @@ Figure 23: Distribution of Genres
 </div>
 </div>
 </div>
-<p>Taking a look at some of the other variables, we can get a broad idea of how they’re distributed. According to <a href="#fig-pop" class="quarto-xref">Figure 16</a>, popularity follows a loose bell curve, with the exception of a large amount of songs with 0 popularity. Song length has a unimodal distribution according to <a href="#fig-dur" class="quarto-xref">Figure 17</a>, with its peak around 200,000 ms (approx. 3.33 minutes) long. It is important to note that this plot is filtered for a song duration of less than 750,000 ms, as there were outliers that made the majority of the histogram unreadible otherwise.</p>
+<p>Taking a look at some of the other variables, we can get a broad idea of how they’re distributed. According to <a href="#fig-pop" class="quarto-xref">Figure 16</a>, popularity follows a loose bell curve, with the exception of a large amount of songs with 0 popularity. This indicates that most songs on Spotify are almost not played at all. Song length has a unimodal distribution according to <a href="#fig-dur" class="quarto-xref">Figure 17</a>, with its peak around 200,000 ms (approx. 3.33 minutes) long. It is important to note that this plot is filtered for a song duration of less than 750,000 ms, as there were outliers that made the majority of the histogram unreadible otherwise.</p>
 <p>As seen in <a href="#fig-exp" class="quarto-xref">Figure 18</a> and <a href="#fig-mode" class="quarto-xref">Figure 21</a>, most songs are not explicit and more songs are in major, not minor. Distribution of key signature in <a href="#fig-key" class="quarto-xref">Figure 19</a> is somewhat even, with the exception of D#/Eb which is much lower than the others. There are also more songs in the G and C keys than the rest. According to <a href="#fig-loud" class="quarto-xref">Figure 20</a>, the distribution of song loudness is unimodal and left-skewed, with its peak around -5 decibels. This histogram’s data is also filtered for loudness greater or equal than -40 decibels, as otherwise outliers made the data illegible. In <a href="#fig-tempo" class="quarto-xref">Figure 22</a>, the distribution is also somewhat unimodal. There is a very high peak around 125 BPM.</p>
 <p>Finally, observing <a href="#fig-genre" class="quarto-xref">Figure 23</a>, we can see the loose distribution of genres in this dataset. These are based off of broad genre categories that I created to group together the 114 different genres in the original dataset. Each of the original 114 different genres had 1000 songs in the dataset, so the distribution in <a href="#fig-genre" class="quarto-xref">Figure 23</a> is partially based on how I grouped them. Thus, there could be some inconsistencies or gray areas based on my personal judgement of music genre categories. However, looking at <a href="#fig-genre" class="quarto-xref">Figure 23</a>, we can loosely see that there are the most songs in the genres World Music, Rock/Metal, and Electronic/Dance, and there are the least in Country/Folk and Theatrical/Film.</p>
 </section>
@@ -3920,10 +3920,15 @@ Figure 32: Correlation Heatmap for Most Popular Songs
 </section>
 </section>
 </section>
-<section id="progress-summary" class="level2">
-<h2 class="anchored" data-anchor-id="progress-summary">Progress Summary</h2>
-<p>Thus far, I have primarily looked at Spotify’s various audio feature variables. This includes examining their distributions, as well as their correlations with the <code>popularity</code> variable. I also ended up changing my dataset to a different Spotify dataset, as I realized my previous one was only the top songs on Spotify from 2023, and I wished to see a more complete picture of songs from other years as well. Thus, I pivoted to a dataset with significantly more observations.<br>
-Moving forward, I’d like to see how some of the other variables, like <code>key</code>, <code>loudness</code>, <code>tempo</code>, and whatnot are distributed, and if they have any correlation with popularity or any of the Spotify audio feature variables. It would also be interesting to see which artists are the most popular, or to filter the dataset to only the most or least popular songs to see if they share any commonalities.</p>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>This exploratory data analysis of Spotify’s dataset provides valuable insights into the characteristics of music on the platform, as well as the relationships between Spotify’s audio features, other song attributes, and popularity metrics.</p>
+<p>Features like danceability, energy, and valence exhibit predictable patterns, such as high energy songs often being more danceable and positive. Some features, such as acousticness and energy, show strong inverse correlations, aligning with the expectation that acoustic songs are often softer and less energetic.</p>
+<p>Popularity across genres is highly variable, with genres like pop-film and k-pop dominating, while others like Iranian and romance lag behind. The bell-curve distribution of popularity highlights a clustering of moderately popular songs, alongside an extreme spike of songs with zero popularity, indicating that most songs on Spotify are almost not played at all.</p>
+<p>Most songs are around 3-4 minutes long, non-explicit, and in major keys. The predominance of certain keys, like G and C, could reflect their musical accessibility and appeal. Loudness and tempo follow typical distributions for commercial music, with loudness peaking around -5 decibels and a concentration of tempos in danceable ranges.</p>
+<p>Surprisingly, while the analysis provides an engaging exploration of Spotify’s audio features and song characteristics, it reveals that no single metric strongly predicts popularity. Popularity is likely influenced by a combination of these attributes alongside external factors like marketing, cultural trends, and social media virality. Certain genres, like Pop/Contemporary and Hip Hop/RNB tend to be greater represented within the most popular songs, however it appears there are no metrics that can be used to predict the popularity of any single song.</p>
+<p>It was also surprisingly hard to pinpoint many specific metrics (like tempo or key) that were strongly correlated with Spotify’s “audio features.” Other than a strong positive correlation between loudness and energy and a strong negative correlation between loudness and acousticness, most of the other Spotify “audio features” exhibited medium to weak correlations at best with any measurable stats.</p>
+<p>Future analyses could focus on modeling popularity using a multivariate approach, incorporating external data (e.g., streaming trends, playlist placements) to better understand the dynamics of song success. Other future questions to explore could include: How do user demographics influence listening behavior and song preferences? How have listening trends and genre popularities shifted over time?</p>
 </section>
 
 
